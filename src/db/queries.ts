@@ -438,6 +438,12 @@ export async function getFasts(db: SQLiteDatabase, limit = 50): Promise<FastReco
   return rows.map(mapFast);
 }
 
+/** Fasts that touch [fromIso, toIso), a running one included. ISO times in UTC compare as text. */
+export async function getFastsBetween(db: SQLiteDatabase, fromIso: string, toIso: string): Promise<FastRecord[]> {
+  const rows = await db.getAllAsync('SELECT * FROM fasts WHERE start_iso < ? AND (end_iso IS NULL OR end_iso > ?) ORDER BY start_iso ASC', toIso, fromIso);
+  return rows.map(mapFast);
+}
+
 export async function deleteFast(db: SQLiteDatabase, id: number) {
   await db.runAsync('DELETE FROM fasts WHERE id = ?', id);
 }

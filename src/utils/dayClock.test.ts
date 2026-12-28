@@ -1,0 +1,84 @@
+import { describe, expect, test } from '@jest/globals';
+import type { FastRecord, FoodEntry } from '@/types';
+import { emptyNutrients } from '@/data/nutrients';
+import { withTime } from './date';
+import { angleOf, clockNote, fastArcs, kcalUntil, minuteAt } from './dayClock';
+
+const DAY = '2026-01-05';
+/** entries of the day as [minute, kcal] */
+const at = (list: [number, number][]): FoodEntry[] =>
+  list.map(([minute, kcal], id) => ({
+    id,
+    date: DAY,
+    timeIso: withTime(DAY, Math.floor(minute / 60), minute % 60),
+    meal: 'lunch',
+    name: 'food',
+    source: 'manual',
+    grams: 100,
+    foodId: null,
+    hasMicros: false,
+    n: { ...emptyNutrients(), kcal },
+  }));
+/** local times */
+const fast = (start: string, end: string | null): FastRecord => ({ id: 1, startIso: new Date(start).toISOString(), endIso: end && new Date(end).toISOString(), goalHours: 16 });
+const noon = new Date(2026, 0, 5, 12, 0);
+
+// Owner, 28.12.2026: "Часовника" — the day as a 24-hour clock with a hand you drag.
+describe('dial', () => {
+  test('midnight on top, clockwise', () => {
+    expect([0, 360, 720, 1080].map(angleOf)).toEqual([0, 90, 180, 270]);
+  });
+
+  test('a finger on the dial is a minute, in steps of 5', () => {
+    expect(minuteAt(0, -10)).toBe(0);
+    expect(minuteAt(10, 0)).toBe(360);
+    expect(minuteAt(-10, 0)).toBe(1080);
+    expect(minuteAt(1, -10) % 5).toBe(0);
+  });
+
+  test('just before midnight it stays on this day', () => {
+    expect(minuteAt(-0.001, -10)).toBe(1435);
+  });
+});
+
+test('calories up to the hand, the same minute included', () => {
+  const day = at([
+    [480, 300],
+    [780, 500],
+  ]);
+  expect(kcalUntil(day, 780)).toBe(800);
+  expect(kcalUntil(day, 779)).toBe(300);
+});
+
+describe('fasting on the dial', () => {
+  test('a fast over midnight is cut to the day', () => {
+    expect(fastArcs([fast('2026-01-04T20:00', '2026-01-05T12:00')], DAY, noon)).toEqual([{ from: 0, to: 720 }]);
+    expect(fastArcs([fast('2026-01-05T20:00', '2026-01-06T12:00')], DAY, new Date(2026, 0, 7))).toEqual([{ from: 1200, to: 1440 }]);
+  });
+
+  test('a running fast ends now', () => {
+    expect(fastArcs([fast('2026-01-05T10:00', null)], DAY, noon)).toEqual([{ from: 600, to: 720 }]);
+  });
+
+  test('a fast of another day is not drawn', () => {
+    expect(fastArcs([fast('2026-01-03T20:00', '2026-01-04T12:00')], DAY, noon)).toEqual([]);
+  });
+});
+
+describe('the sentence under the dial', () => {
+  const base = { isToday: true, active: null, entries: at([]), goalHours: 16, now: noon };
+
+  test('a running fast', () => {
+    expect(clockNote({ ...base, active: fast('2026-01-04T20:00', null) })).toEqual({ kind: 'fasting', minutes: 960, goalHours: 16 });
+  });
+
+  test('the eating window: first meal + 24 h − the fast', () => {
+    expect(clockNote({ ...base, entries: at([[600, 300]]) })).toEqual({ kind: 'window', minutes: 360 });
+  });
+
+  test('nothing when the window is over, nothing was eaten, or it is another day', () => {
+    expect(clockNote({ ...base, entries: at([[60, 300]]) })).toBeNull();
+    expect(clockNote(base)).toBeNull();
+    expect(clockNote({ ...base, isToday: false, entries: at([[600, 300]]) })).toBeNull();
+  });
+});
