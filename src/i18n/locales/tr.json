@@ -1198,5 +1198,9 @@
  "Back to the old look": "Eskisine dön",
  "A new version of Azqm is available.": "Azqm'in yeni bir sürümü var.",
  "Update": "Güncelle",
- "The new version is downloading. Azqm restarts by itself when it is ready.": "Yeni sürüm indiriliyor. Hazır olduğunda Azqm kendiliğinden yeniden başlar."
+ "The new version is downloading. Azqm restarts by itself when it is ready.": "Yeni sürüm indiriliyor. Hazır olduğunda Azqm kendiliğinden yeniden başlar.",
+ "Time of the meal": "Öğün saati",
+ "Hours": "Saat",
+ "Minutes": "Dakika",
+ "Enter hours from 0 to 23 and minutes from 0 to 59. Otherwise the old time stays.": "0-23 arası saat ve 0-59 arası dakika gir. Yoksa eski saat kalır."
 }

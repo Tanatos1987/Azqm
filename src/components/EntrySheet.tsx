@@ -1,9 +1,10 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Alert } from 'react-native';
 import { useSQLiteContext } from 'expo-sqlite';
 import { Button, Sheet } from '@/components/ui';
 import { CopyIcon, TrashIcon } from '@/components/icons';
 import { AmountEditor } from '@/components/food/AmountEditor';
+import { TimeFields } from '@/components/food/TimeFields';
 import { useDataRefresh } from '@/context/DataRefreshContext';
 import { useToast } from '@/context/ToastContext';
 import { useFoodLibrary } from '@/hooks/useFoodLibrary';
@@ -11,22 +12,31 @@ import { deleteFoodEntry, insertFoodEntry, updateFoodEntry } from '@/db/queries'
 import { NUTRIENT_KEYS } from '@/data/nutrients';
 import { useTheme } from '@/theme/ThemeContext';
 import type { FoodEntry, FoodItem, Nutrients } from '@/types';
-import { entryTimeIso, todayKey } from '@/utils/date';
+import { entryTimeIso, todayKey, withTime } from '@/utils/date';
 import { entryDisplayName } from '@/utils/entryName';
 import { useI18n } from '@/i18n';
 
-/** Edit an existing diary entry: change grams or meal, log it again, or delete it. */
+/** Edit an existing diary entry: change grams, meal or hour, log it again, or delete it. */
 export function EntrySheet({ entry, onClose }: { entry: FoodEntry | null; onClose: () => void }) {
+  return (
+    <Sheet visible={entry != null} onClose={onClose}>
+      {entry && <EntryForm key={entry.id} entry={entry} onClose={onClose} />}
+    </Sheet>
+  );
+}
+
+function EntryForm({ entry, onClose }: { entry: FoodEntry; onClose: () => void }) {
   const t = useTheme();
   const db = useSQLiteContext();
   const { bump } = useDataRefresh();
   const toast = useToast();
   const { getFood } = useFoodLibrary();
   const { lang, tr } = useI18n();
+  // The hour typed on this sheet; null = not touched or not a real time, the old one stays.
+  const [hour, setHour] = useState<{ h: number; m: number } | null>(null);
 
   // The original food when it's still known; otherwise rebuild per-100 g values from the entry itself.
-  const food = useMemo<FoodItem | null>(() => {
-    if (!entry) return null;
+  const food = useMemo<FoodItem>(() => {
     const known = getFood(entry.foodId);
     if (known) return known;
     const grams = entry.grams && entry.grams > 0 ? entry.grams : 100;
@@ -46,8 +56,6 @@ export function EntrySheet({ entry, onClose }: { entry: FoodEntry | null; onClos
     // lang: the fallback portion label is translated.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [entry, getFood, lang]);
-
-  if (!entry || !food) return <Sheet visible={false} onClose={onClose}>{null}</Sheet>;
 
   const remove = () =>
     Alert.alert(tr('Изтриване', 'Delete'), tr('Да изтрия ли „{name}“?', 'Delete “{name}”?', { name: entryDisplayName(entry) }), [
@@ -73,22 +81,26 @@ export function EntrySheet({ entry, onClose }: { entry: FoodEntry | null; onClos
   };
 
   return (
-    <Sheet visible onClose={onClose}>
-      <AmountEditor
-        food={food}
-        initialGrams={entry.grams && entry.grams > 0 ? entry.grams : 100}
-        initialMeal={entry.meal}
-        primaryLabel={tr('Запази', 'Save')}
-        hideFit={food.custom}
-        onSubmit={async ({ grams, meal, n }) => {
-          await updateFoodEntry(db, entry.id, { grams: entry.grams == null && grams === 100 ? null : grams, meal, n });
-          bump();
-          onClose();
-        }}
-      >
-        <Button label={tr('Добави отново за днес', 'Log again for today')} variant="secondary" icon={<CopyIcon size={20} color={t.c.text} />} onPress={again} style={{ marginTop: 10 }} />
-        <Button label={tr('Изтрий записа', 'Delete entry')} variant="danger" icon={<TrashIcon size={20} color={t.c.danger} />} onPress={remove} style={{ marginTop: 10 }} />
-      </AmountEditor>
-    </Sheet>
+    <AmountEditor
+      food={food}
+      initialGrams={entry.grams && entry.grams > 0 ? entry.grams : 100}
+      initialMeal={entry.meal}
+      primaryLabel={tr('Запази', 'Save')}
+      hideFit={food.custom}
+      extra={<TimeFields iso={entry.timeIso} onChange={setHour} />}
+      onSubmit={async ({ grams, meal, n }) => {
+        await updateFoodEntry(db, entry.id, {
+          grams: entry.grams == null && grams === 100 ? null : grams,
+          meal,
+          n,
+          timeIso: hour ? withTime(entry.date, hour.h, hour.m) : undefined,
+        });
+        bump();
+        onClose();
+      }}
+    >
+      <Button label={tr('Добави отново за днес', 'Log again for today')} variant="secondary" icon={<CopyIcon size={20} color={t.c.text} />} onPress={again} style={{ marginTop: 10 }} />
+      <Button label={tr('Изтрий записа', 'Delete entry')} variant="danger" icon={<TrashIcon size={20} color={t.c.danger} />} onPress={remove} style={{ marginTop: 10 }} />
+    </AmountEditor>
   );
 }

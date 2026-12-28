@@ -1198,5 +1198,9 @@
  "Back to the old look": "Zurück zum alten Design",
  "A new version of Azqm is available.": "Eine neue Version von Azqm ist verfügbar.",
  "Update": "Aktualisieren",
- "The new version is downloading. Azqm restarts by itself when it is ready.": "Die neue Version wird geladen. Azqm startet von selbst neu, sobald sie bereit ist."
+ "The new version is downloading. Azqm restarts by itself when it is ready.": "Die neue Version wird geladen. Azqm startet von selbst neu, sobald sie bereit ist.",
+ "Time of the meal": "Uhrzeit der Mahlzeit",
+ "Hours": "Stunden",
+ "Minutes": "Minuten",
+ "Enter hours from 0 to 23 and minutes from 0 to 59. Otherwise the old time stays.": "Gib Stunden von 0 bis 23 und Minuten von 0 bis 59 ein. Sonst bleibt die alte Uhrzeit."
 }

@@ -28,6 +28,8 @@ interface AmountEditorProps {
   onSubmit: (r: AmountResult) => void;
   /** extra buttons under the primary one (delete, add again…) */
   children?: React.ReactNode;
+  /** more fields under the meal (the hour of an entry) */
+  extra?: React.ReactNode;
   /** hide the diet badge (custom/unknown foods) */
   hideFit?: boolean;
 }
@@ -39,7 +41,7 @@ function stepFor(grams: number, food: FoodItem): number {
   return 25;
 }
 
-export function AmountEditor({ food, initialGrams, initialMeal, primaryLabel, onSubmit, children, hideFit }: AmountEditorProps) {
+export function AmountEditor({ food, initialGrams, initialMeal, primaryLabel, onSubmit, children, extra, hideFit }: AmountEditorProps) {
   const t = useTheme();
   const s = useStyles();
   useI18n();
@@ -115,6 +117,7 @@ export function AmountEditor({ food, initialGrams, initialMeal, primaryLabel, on
           <Chip key={m.key} label={m.label} icon={<MealIcon meal={m.key} size={16} color={meal === m.key ? t.c.onAccent : t.c.text} />} active={meal === m.key} onPress={() => setMeal(m.key)} />
         ))}
       </Row>
+      {extra}
 
       <View style={s.preview}>
         <View style={{ alignItems: 'center', minWidth: 86 }}>

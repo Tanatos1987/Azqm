@@ -160,12 +160,41 @@ export function mealForNow(d: Date = new Date()): MealType {
   return 'snack';
 }
 
-/** ISO time for a new entry: now when logging today, otherwise noon of that day. */
-export function entryTimeIso(dateKey: string): string {
+/** The hour a food added to a past day gets; the owner can correct it on the entry. */
+const MEAL_HOURS: Record<MealType, number> = { breakfast: 8, lunch: 13, snack: 16, dinner: 19 };
+
+/** ISO time for a new entry: now when logging today, otherwise the usual hour of the meal (noon without a meal). */
+export function entryTimeIso(dateKey: string, meal?: MealType): string {
   if (dateKey === todayKey()) return new Date().toISOString();
+  return withTime(dateKey, meal ? MEAL_HOURS[meal] : 12, 0);
+}
+
+/** That hour (local time) on that day. */
+export function withTime(dateKey: string, h: number, m: number): string {
   const d = dateOf(dateKey);
-  d.setHours(12, 0, 0, 0);
+  d.setHours(h, m, 0, 0);
   return d.toISOString();
+}
+
+/** Minutes since midnight, local time: 0…1439. */
+export function minuteOfDay(iso: string): number {
+  const d = new Date(iso);
+  return d.getHours() * 60 + d.getMinutes();
+}
+
+/** The same hour on another day. */
+export function moveToDate(iso: string, dateKey: string): string {
+  const at = minuteOfDay(iso);
+  return withTime(dateKey, Math.floor(at / 60), at % 60);
+}
+
+/** Two typed fields as a time of day; an empty minute is 0, anything that is not a real time is null. */
+export function parseHm(h: string, m: string): { h: number; m: number } | null {
+  const hour = h.trim();
+  const minute = m.trim() || '0';
+  if (!/^\d{1,2}$/.test(hour) || !/^\d{1,2}$/.test(minute)) return null;
+  const at = { h: Number(hour), m: Number(minute) };
+  return at.h < 24 && at.m < 60 ? at : null;
 }
 
 /** Decimal mark, thousands separator and the integer length where grouping starts (CLDR minimumGroupingDigits). */

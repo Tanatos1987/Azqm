@@ -20,7 +20,7 @@ export function useLogFood() {
 
   const logEntry = useCallback(
     async (entry: Omit<NewFoodEntry, 'date' | 'timeIso'>) => {
-      const id = await insertFoodEntry(db, { ...entry, date, timeIso: entryTimeIso(date) });
+      const id = await insertFoodEntry(db, { ...entry, date, timeIso: entryTimeIso(date, entry.meal) });
       bump();
       const day = date === todayKey() ? '' : ` (${formatDateLabel(date)})`;
       // The DB keeps the Bulgarian name of built-in foods; the toast shows the current-language one.

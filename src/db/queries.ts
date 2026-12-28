@@ -20,6 +20,7 @@ import type {
 } from '@/types';
 import { emptyNutrients, fillNutrients, NUTRIENT_KEYS } from '@/data/nutrients';
 import { MEASURE_KEYS } from '@/data/measurements';
+import { moveToDate } from '@/utils/date';
 import { nutrientColumn } from './schema';
 import { tr } from '@/i18n';
 
@@ -67,9 +68,11 @@ export async function insertFoodEntry(db: SQLiteDatabase, entry: NewFoodEntry): 
   return res.lastInsertRowId;
 }
 
-export async function updateFoodEntry(db: SQLiteDatabase, id: number, patch: { grams: number | null; meal: MealType; n: Nutrients }) {
+/** `timeIso`: a corrected hour; without it the old one stays. */
+export async function updateFoodEntry(db: SQLiteDatabase, id: number, patch: { grams: number | null; meal: MealType; n: Nutrients; timeIso?: string }) {
   await db.runAsync(
-    `UPDATE food_entries SET grams = ?, meal = ?, ${N_COLS.map((c) => `${c} = ?`).join(', ')} WHERE id = ?`,
+    `UPDATE food_entries SET time_iso = COALESCE(?, time_iso), grams = ?, meal = ?, ${N_COLS.map((c) => `${c} = ?`).join(', ')} WHERE id = ?`,
+    patch.timeIso ?? null,
     patch.grams,
     patch.meal,
     ...NUTRIENT_KEYS.map((k) => patch.n[k]),
@@ -113,21 +116,19 @@ export async function getFirstEntryDate(db: SQLiteDatabase): Promise<string | nu
   return row?.d ?? null;
 }
 
-/** Copies every entry of `fromDate` to `toDate` (keeps meals, sets the time to now). */
+/** Copies every entry of `fromDate` to `toDate` with its meal and its hour. */
 export async function copyDay(db: SQLiteDatabase, fromDate: string, toDate: string): Promise<number> {
-  const cols = ['meal', 'name', 'source', 'grams', 'food_id', 'has_micros', ...N_COLS].join(', ');
-  const res = await db.runAsync(
-    `INSERT INTO food_entries (date, time_iso, ${cols}) SELECT ?, ?, ${cols} FROM food_entries WHERE date = ?`,
-    toDate,
-    new Date().toISOString(),
-    fromDate
-  );
-  return res.changes;
+  const entries = await getEntriesForDate(db, fromDate);
+  await db.withTransactionAsync(async () => {
+    for (const { id: _id, ...e } of entries) await insertFoodEntry(db, { ...e, date: toDate, timeIso: moveToDate(e.timeIso, toDate) });
+  });
+  return entries.length;
 }
 
+/** Newest first by the order of adding: the hour of an entry can be edited and must not move a food up or down. */
 export async function getRecentFoodIds(db: SQLiteDatabase, limit: number): Promise<string[]> {
   const rows = await db.getAllAsync<{ food_id: string }>(
-    `SELECT food_id FROM food_entries WHERE food_id IS NOT NULL GROUP BY food_id ORDER BY MAX(time_iso) DESC LIMIT ?`,
+    `SELECT food_id FROM food_entries WHERE food_id IS NOT NULL GROUP BY food_id ORDER BY MAX(id) DESC LIMIT ?`,
     limit
   );
   return rows.map((r) => r.food_id);
