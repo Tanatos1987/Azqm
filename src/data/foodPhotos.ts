@@ -16,6 +16,12 @@ export const FOOD_PHOTOS: Partial<Record<FoodCategory, ImageSourcePropType>> = {
   fats: require('../../assets/food/fats.webp'),
   vegetables: require('../../assets/food/vegetables.webp'),
   fruits: require('../../assets/food/fruits.webp'),
+  nuts: require('../../assets/food/nuts.webp'),
+  legumes: require('../../assets/food/legumes.webp'),
+  grains: require('../../assets/food/grains.webp'),
+  alcohol: require('../../assets/food/alcohol.webp'),
+  dishes: require('../../assets/food/dishes.webp'),
+  custom: require('../../assets/food/custom.webp'),
 };
 
 export function foodPhoto(key: string): ImageSourcePropType | undefined {
