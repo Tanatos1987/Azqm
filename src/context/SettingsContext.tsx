@@ -6,13 +6,15 @@ import type { DietId } from '@/data/diets';
 import type { TextScaleKey, ThemePref } from '@/theme/ThemeContext';
 import { DEFAULT_THEME_ID, isThemeId, type ThemeId } from '@/theme/themes';
 import { LOOK_VERSION, migrateLook } from '@/theme/lookMigration';
+import { LOOK_DEFAULTS, lookChoices, type LookChoices } from '@/utils/lookChoices';
 import { deviceLang, isLang, type Lang } from '@/i18n';
 
 const SETTINGS_KEY = 'azqm_settings_v1';
 // expo-secure-store, not AsyncStorage: this is a credential, not app state.
 const API_KEY_STORE_KEY = 'azqm_vision_api_key_v1';
 
-export interface AppSettings {
+/** `LookChoices`: the figure on Progress and the view on Today; Pro values show the free one without Pro */
+export interface AppSettings extends LookChoices {
   dietId: DietId;
   goals: DailyGoals;
   /** colours, fonts and shapes (Настройки → Теми); Pro themes fall back to the free default without Pro */
@@ -46,6 +48,7 @@ const DEFAULTS: AppSettings = {
   visionModel: defaultModelFor('gemini'),
   lookVersion: LOOK_VERSION,
   showLookNote: false,
+  ...LOOK_DEFAULTS,
 };
 
 interface SettingsContextValue extends AppSettings {
@@ -73,7 +76,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
         if (stored) {
           // Installs from before 1.1.0 have no language saved — they keep Bulgarian.
           const saved = JSON.parse(stored);
-          const next: AppSettings = { ...DEFAULTS, ...saved };
+          const next: AppSettings = { ...DEFAULTS, ...saved, ...lookChoices(saved) };
           if (!isLang(next.language)) next.language = deviceLang();
           // Before themes (1.5.0) there was only dark / light: whoever picked light keeps it in the Classic theme,
           // everyone else gets the new default.
@@ -100,7 +103,9 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const update = useCallback(async (patch: Partial<AppSettings>) => {
-    const next = { ...latest.current, ...patch };
+    const merged = { ...latest.current, ...patch };
+    // A restored backup comes through here too and may carry unknown values.
+    const next: AppSettings = { ...merged, ...lookChoices({ ...merged }) };
     latest.current = next;
     setSettings(next);
     await AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
