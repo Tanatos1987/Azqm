@@ -2,7 +2,7 @@ import { describe, expect, test } from '@jest/globals';
 import type { FastRecord, FoodEntry } from '@/types';
 import { emptyNutrients } from '@/data/nutrients';
 import { withTime } from './date';
-import { angleOf, clockNote, fastArcs, kcalUntil, minuteAt } from './dayClock';
+import { angleOf, clockNote, fastArcs, kcalUntil, mealsOnDial, minuteAt } from './dayClock';
 
 const DAY = '2026-01-05';
 /** entries of the day as [minute, kcal] */
@@ -80,5 +80,29 @@ describe('the sentence under the dial', () => {
     expect(clockNote({ ...base, entries: at([[60, 300]]) })).toBeNull();
     expect(clockNote(base)).toBeNull();
     expect(clockNote({ ...base, isToday: false, entries: at([[600, 300]]) })).toBeNull();
+  });
+});
+
+describe('meals on the dial', () => {
+  const group = (e: FoodEntry) => (e.n.kcal >= 200 ? 'meat' : 'fruits');
+
+  test('foods within an hour are one meal, shown by its largest group', () => {
+    const [lunch, ...rest] = mealsOnDial(at([[720, 90], [750, 300], [779, 95]]), group);
+    expect(rest).toEqual([]);
+    expect(lunch).toMatchObject({ minute: 720, key: 'meat', kcal: 485 });
+    expect(lunch.entries).toHaveLength(3);
+  });
+
+  test('later foods are the next meal, in order of the day', () => {
+    const meals = mealsOnDial(at([[1200, 300], [480, 100], [540, 100]]), group);
+    expect(meals.map((m) => [m.minute, m.key])).toEqual([
+      [480, 'fruits'],
+      [540, 'fruits'],
+      [1200, 'meat'],
+    ]);
+  });
+
+  test('an empty day has no meals', () => {
+    expect(mealsOnDial([], group)).toEqual([]);
   });
 });

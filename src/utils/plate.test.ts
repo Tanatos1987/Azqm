@@ -1,7 +1,7 @@
 import { describe, expect, test } from '@jest/globals';
 import type { FoodCategory, FoodEntry } from '@/types';
 import { emptyNutrients } from '@/data/nutrients';
-import { plateOf, ringShares } from './plate';
+import { MAX_PIECES, newPieces, plateOf, plateSlots, ringShares } from './plate';
 
 let id = 0;
 const food = (foodId: string, kcal: number): FoodEntry => ({
@@ -71,5 +71,54 @@ describe('ring around the plate', () => {
     for (const r of [ringShares(none, 0, 2000), ringShares({ ...none, protein: 4 }, 4, 0), ringShares(none, 300, 2000)]) {
       expect([r.protein, r.fat, r.carbs]).toEqual([0, 0, 0]);
     }
+  });
+});
+
+describe('places on the plate', () => {
+  test('one food lies in the middle', () => {
+    expect(plateSlots(1)).toHaveLength(1);
+    expect([plateSlots(1)[0].x, plateSlots(1)[0].y]).toEqual([0.5, 0.5]);
+  });
+
+  test('every piece stays on the plate and only touches its neighbours', () => {
+    for (let n = 1; n <= MAX_PIECES; n++) {
+      const slots = plateSlots(n);
+      expect(slots).toHaveLength(n);
+      for (const a of slots) {
+        expect(Math.hypot(a.x - 0.5, a.y - 0.5) + a.size / 2).toBeLessThanOrEqual(0.45);
+        // 0.16 of a 280 dp plate is the smallest comfortable touch area (44 dp)
+        expect(a.size).toBeGreaterThan(0.16);
+        for (const b of slots) if (a !== b) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(((a.size + b.size) / 2) * 0.85);
+      }
+    }
+  });
+
+  test('the food with the most calories never gets a smaller place than the next one', () => {
+    for (let n = 2; n <= MAX_PIECES; n++) {
+      const sizes = plateSlots(n).map((x) => x.size);
+      expect([...sizes].sort((a, b) => b - a)).toEqual(sizes);
+    }
+  });
+
+  test('an empty plate has no places', () => {
+    expect(plateSlots(0)).toEqual([]);
+  });
+});
+
+describe('what falls onto the plate', () => {
+  test('nothing falls when the day opens', () => {
+    expect(newPieces(null, { scope: '2026-01-05', keys: ['meat', 'eggs'] })).toEqual([]);
+  });
+
+  test('only the food added since falls', () => {
+    expect(newPieces({ scope: '2026-01-05', keys: ['meat'] }, { scope: '2026-01-05', keys: ['eggs', 'meat'] })).toEqual(['eggs']);
+  });
+
+  test('the first food of an empty day falls too', () => {
+    expect(newPieces({ scope: '2026-01-05', keys: [] }, { scope: '2026-01-05', keys: ['meat'] })).toEqual(['meat']);
+  });
+
+  test('another day or another meal does not count as adding', () => {
+    expect(newPieces({ scope: '2026-01-05', keys: ['meat'] }, { scope: '2026-01-04', keys: ['fish'] })).toEqual([]);
   });
 });

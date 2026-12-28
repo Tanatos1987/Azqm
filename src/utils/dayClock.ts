@@ -1,5 +1,6 @@
-import type { FastRecord, FoodEntry } from '@/types';
+import type { FastRecord, FoodCategory, FoodEntry } from '@/types';
 import { dateOf, minuteOfDay, shiftDateKey } from './date';
+import { plateOf, type PlatePiece } from './plate';
 
 const DAY_MIN = 1440;
 /** the hand moves in steps of 5 minutes */
@@ -20,6 +21,28 @@ export function minuteAt(x: number, y: number): number {
 
 export function kcalUntil(entries: FoodEntry[], minute: number): number {
   return entries.reduce((sum, e) => (minuteOfDay(e.timeIso) <= minute ? sum + e.n.kcal : sum), 0);
+}
+
+/** foods logged within this many minutes of the first one are one meal */
+const MEAL_MIN = 60;
+
+export interface DialMeal extends PlatePiece {
+  minute: number;
+}
+
+/** One picture for each time of eating: at its first food, showing the group with the most calories. */
+export function mealsOnDial(entries: FoodEntry[], categoryOf: (e: FoodEntry) => FoodCategory): DialMeal[] {
+  const groups: { minute: number; entries: FoodEntry[] }[] = [];
+  for (const e of [...entries].sort((a, b) => minuteOfDay(a.timeIso) - minuteOfDay(b.timeIso))) {
+    const minute = minuteOfDay(e.timeIso);
+    const last = groups[groups.length - 1];
+    if (last && minute - last.minute < MEAL_MIN) last.entries.push(e);
+    else groups.push({ minute, entries: [e] });
+  }
+  return groups.map((g) => {
+    const { pieces, glasses } = plateOf(g.entries, categoryOf);
+    return { minute: g.minute, key: (pieces[0] ?? glasses[0]).key, kcal: g.entries.reduce((sum, e) => sum + e.n.kcal, 0), entries: g.entries };
+  });
 }
 
 /** The fasting part of the day in minutes; a running fast ends now. */
