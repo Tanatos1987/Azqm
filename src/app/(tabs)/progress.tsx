@@ -2,15 +2,21 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Alert, Image, Pressable, StyleSheet, View } from 'react-native';
 import { useSQLiteContext } from 'expo-sqlite';
 import { router } from 'expo-router';
-import { Button, Card, IconButton, Input, Row, Screen, SectionHeader, Txt } from '@/components/ui';
-import { BodyFigure } from '@/components/BodyFigure';
+import { Button, Card, IconButton, Input, Row, Screen, SectionHeader, Segmented, Txt } from '@/components/ui';
+import { BodyFigure, hasLivingFigure } from '@/components/BodyFigure';
+import { BodySheet } from '@/components/figure/BodySheet';
+import { PRO_BODY_STYLES, bodyStops, otherPerson, personFor, type BodyStyle, type StopKey } from '@/components/figure/body';
+import { bodyStyleName } from '@/components/figure/names';
 import { HelpButton } from '@/components/HelpButton';
 import { LineChart } from '@/components/charts/LineChart';
 import { CameraIcon, CheckIcon, CompareIcon, TrashIcon, UserIcon } from '@/components/icons';
 import { ProLock } from '@/components/ProLock';
+import { ProTryBar } from '@/components/ProTryBar';
 import { useProfile } from '@/context/ProfileContext';
 import { useDataRefresh } from '@/context/DataRefreshContext';
 import { usePro } from '@/context/ProContext';
+import { useSettings } from '@/context/SettingsContext';
+import { useProTry } from '@/hooks/useProTry';
 import { MEASURE_KEYS, measureLabel, measurementsTeaser } from '@/data/measurements';
 import { deleteWeightEntry, getMeasurements, getProgressPhotos, getWeightEntries } from '@/db/queries';
 import { useTheme } from '@/theme/ThemeContext';
@@ -18,6 +24,7 @@ import { bodyFatCategory, navyBodyFat } from '@/utils/bodyFat';
 import { bmiCategory, bmiOf, healthyWeightRange } from '@/utils/bodyMetrics';
 import { dateOf, formatDateLabel, formatDayMonth, formatNumber, shortDate, todayKey } from '@/utils/date';
 import { POSES, photoUri, poseLabel } from '@/utils/progressPhotos';
+import { effectiveChoice } from '@/utils/proChoice';
 import { forecastWeight, weightTrend, type TrendPoint } from '@/utils/weightTrend';
 import type { BodyMeasurement, ProgressPhoto, UserProfile, WeightEntry } from '@/types';
 import { useI18n } from '@/i18n';
@@ -29,6 +36,11 @@ export default function ProgressScreen() {
   const { version, bump } = useDataRefresh();
   const { tr } = useI18n();
   const { isPro } = usePro();
+  const { bodyStyle, bodyPerson, update } = useSettings();
+  const saveStyle = useCallback((style: BodyStyle) => update({ bodyStyle: style }), [update]);
+  const { trying, showBar, choose, stop: stopTrying } = useProTry(PRO_BODY_STYLES, saveStyle);
+  const [sheet, setSheet] = useState(false);
+  const [stop, setStop] = useState<StopKey>('now');
   const [weights, setWeights] = useState<WeightEntry[]>([]);
   const [photos, setPhotos] = useState<ProgressPhoto[]>([]);
   const [measurements, setMeasurements] = useState<BodyMeasurement[]>([]);
@@ -52,8 +64,13 @@ export default function ProgressScreen() {
 
   const currentWeight = weights.length > 0 ? weights[weights.length - 1].weightKg : profile.weightKg;
   const startWeight = weights.length > 0 ? weights[0].weightKg : profile.weightKg;
-  const bmi = bmiOf(currentWeight, profile.heightCm);
-  const category = bmiCategory(bmi);
+  const stops = bodyStops(weights, currentWeight, profile.targetWeightKg);
+  // The chosen weight may be gone (goal removed, entry deleted): then it is "now" again.
+  const shownStop = stops.find((x) => x.key === stop) ?? stops.find((x) => x.key === 'now')!;
+  const shownBmi = bmiOf(shownStop.kg, profile.heightCm);
+  const category = bmiCategory(shownBmi);
+  const figure = effectiveChoice<BodyStyle>(bodyStyle, 'person', PRO_BODY_STYLES, isPro, trying);
+  const person = personFor(profile.sex, profile.age, bodyPerson);
   const toneColor = { info: t.c.info, success: t.c.success, warning: t.c.warning, danger: t.c.danger }[category.tone];
   const [healthyMin, healthyMax] = healthyWeightRange(profile.heightCm);
   const change = currentWeight - startWeight;
@@ -110,46 +127,62 @@ export default function ProgressScreen() {
         </Row>
       }
     >
-      <Card>
-        <Row gap={8}>
-          <BodyFigure bmi={bmi} sex={profile.sex} size={210} fromBmi={22} />
-          <View style={{ flex: 1, gap: 4 }}>
-            <Txt v="caption" tone="textMuted">
-              BMI
+      <Card style={{ alignItems: 'center' }}>
+        <BodyFigure bmi={shownBmi} sex={profile.sex} age={profile.age} size={320} fromBmi={bmiOf(startWeight, profile.heightCm)} style={trying} />
+        {stops.length > 1 && (
+          <Segmented<StopKey>
+            value={shownStop.key}
+            onChange={setStop}
+            style={{ alignSelf: 'stretch', marginTop: 10 }}
+            options={stops.map((x) => ({ value: x.key, label: { start: tr('Начало', 'Start'), now: tr('Сега', 'Now'), goal: tr('Цел', 'Goal') }[x.key] }))}
+          />
+        )}
+        <Txt v="h2" style={{ marginTop: 12 }}>
+          {formatNumber(shownStop.kg, 1)} {tr('кг', 'kg')} · BMI {shownBmi.toFixed(1)}
+        </Txt>
+        <Txt v="bodyStrong" color={toneColor}>
+          {category.label}
+        </Txt>
+        <Txt v="small" tone="textMuted" center style={{ marginTop: 6 }}>
+          {tr('Норма', 'Healthy range')}: {Math.round(healthyMin)}–{Math.round(healthyMax)} {tr('кг', 'kg')}
+        </Txt>
+        {weights.length > 1 && (
+          <Txt v="smallStrong" tone={change <= 0 ? 'success' : 'warning'} center style={{ marginTop: 4 }}>
+            {change <= 0 ? '▼' : '▲'} {formatNumber(Math.abs(change), 1)} {tr('кг от началото', 'kg since the start')}
+          </Txt>
+        )}
+        {toGoal != null && toGoal > 0 && (
+          <Txt v="small" tone="textMuted" center>
+            {tr('Остават {kg} кг', '{kg} kg to go', { kg: formatNumber(toGoal, 1) })}
+          </Txt>
+        )}
+        {toGoal != null && toGoal <= 0 && (
+          <Txt v="smallStrong" tone="success" center>
+            {tr('Целта е постигната! 🎉', 'Goal reached! 🎉')}
+          </Txt>
+        )}
+        {hasLivingFigure(profile.age) && (
+          <>
+            <Button label={tr('Смени фигурата', 'Change the figure')} variant="secondary" small onPress={() => setSheet(true)} style={{ marginTop: 12 }} />
+            <Txt v="caption" tone="textFaint" center style={{ marginTop: 8 }}>
+              {tr('Фигурата е ориентировъчна, не е снимка на твоето тяло.', 'The figure is only a guide, not a photo of your body.')}
             </Txt>
-            <Txt v="display">{bmi.toFixed(1)}</Txt>
-            <Txt v="bodyStrong" color={toneColor}>
-              {category.label}
-            </Txt>
-            <Txt v="small" tone="textMuted" style={{ marginTop: 6 }}>
-              {tr('Сега', 'Now')}: {formatNumber(currentWeight, 1)} {tr('кг', 'kg')}
-            </Txt>
-            {profile.targetWeightKg != null && (
-              <Txt v="small" tone="textMuted">
-                {tr('Цел', 'Goal')}: {formatNumber(profile.targetWeightKg, 1)} {tr('кг', 'kg')}
-              </Txt>
-            )}
-            <Txt v="small" tone="textMuted">
-              {tr('Норма', 'Healthy range')}: {Math.round(healthyMin)}–{Math.round(healthyMax)} {tr('кг', 'kg')}
-            </Txt>
-            {weights.length > 1 && (
-              <Txt v="smallStrong" tone={change <= 0 ? 'success' : 'warning'} style={{ marginTop: 4 }}>
-                {change <= 0 ? '▼' : '▲'} {formatNumber(Math.abs(change), 1)} {tr('кг от началото', 'kg since the start')}
-              </Txt>
-            )}
-            {toGoal != null && toGoal > 0 && (
-              <Txt v="small" tone="textMuted">
-                {tr('Остават {kg} кг', '{kg} kg to go', { kg: formatNumber(toGoal, 1) })}
-              </Txt>
-            )}
-            {toGoal != null && toGoal <= 0 && (
-              <Txt v="smallStrong" tone="success">
-                {tr('Целта е постигната! 🎉', 'Goal reached! 🎉')}
-              </Txt>
-            )}
-          </View>
-        </Row>
+          </>
+        )}
       </Card>
+      {showBar && trying && <ProTryBar title={bodyStyleName(trying)} onBack={stopTrying} />}
+      <BodySheet
+        visible={sheet}
+        onClose={() => setSheet(false)}
+        value={figure}
+        sex={profile.sex}
+        person={person}
+        onStyle={(style) => {
+          choose(style);
+          setSheet(false);
+        }}
+        onOtherPerson={() => update({ bodyPerson: otherPerson(person) })}
+      />
 
       <SectionHeader title={tr('Запиши днешното тегло', 'Log today’s weight')} />
       <Row gap={10} style={{ marginBottom: 16 }}>

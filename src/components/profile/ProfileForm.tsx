@@ -42,6 +42,8 @@ export function ProfileForm({ initial, onSaved, askDiet, askLanguage }: ProfileF
 
   const num = (v: string) => Number(v.replace(',', '.'));
   const liveBmi = num(weight) > 0 && num(height) > 0 ? bmiOf(num(weight), num(height)) : NEUTRAL_BMI;
+  // "3" on the way to "35" is not an age yet.
+  const typedAge = num(age) >= 14 ? num(age) : null;
 
   const draft: UserProfile = {
     sex,
@@ -106,7 +108,7 @@ export function ProfileForm({ initial, onSaved, askDiet, askLanguage }: ProfileF
 
       <Card>
         <Row gap={12}>
-          <BodyFigure bmi={liveBmi} sex={sex} size={150} />
+          <BodyFigure bmi={liveBmi} sex={sex} age={typedAge} size={150} />
           <View style={{ flex: 1 }}>
             <Txt v="h3" style={{ marginBottom: 6 }}>
               {tr('Твоят профил', 'Your profile')}
@@ -222,7 +224,7 @@ function ProfileResult({ profile, dietId, saveDiet, onBack, onSaved }: { profile
             ]}
           />
         )}
-        <BodyFigure bmi={shownBmi} sex={profile.sex} size={250} fromBmi={NEUTRAL_BMI} />
+        <BodyFigure bmi={shownBmi} sex={profile.sex} age={profile.age} size={250} fromBmi={NEUTRAL_BMI} />
         <Txt v="display">BMI {bmiText.toFixed(1)}</Txt>
         <Txt v="bodyStrong" color={toneColor}>
           {category.label}

@@ -1202,5 +1202,15 @@
  "Time of the meal": "Ora del pasto",
  "Hours": "Ore",
  "Minutes": "Minuti",
- "Enter hours from 0 to 23 and minutes from 0 to 59. Otherwise the old time stays.": "Inserisci ore da 0 a 23 e minuti da 0 a 59. Altrimenti resta l'ora precedente."
+ "Enter hours from 0 to 23 and minutes from 0 to 59. Otherwise the old time stays.": "Inserisci ore da 0 a 23 e minuti da 0 a 59. Altrimenti resta l'ora precedente.",
+ "Figure at a BMI of {bmi}": "Figura con un IMC di {bmi}",
+ "Change the figure": "Cambia figura",
+ "Living person": "Persona reale",
+ "3D mannequin": "Manichino 3D",
+ "Scanner": "Scanner",
+ "Another person": "Altra persona",
+ "The figure is only a guide, not a photo of your body.": "La figura è solo indicativa, non è una foto del tuo corpo.",
+ "The free view comes back when you leave this screen.": "La vista gratuita torna quando esci da questa schermata.",
+ "Unlock with Azqm Pro": "Sblocca con Azqm Pro",
+ "Back to the free view": "Torna alla vista gratuita"
 }

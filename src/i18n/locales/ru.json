@@ -1202,5 +1202,15 @@
  "Time of the meal": "Время приёма пищи",
  "Hours": "Часы",
  "Minutes": "Минуты",
- "Enter hours from 0 to 23 and minutes from 0 to 59. Otherwise the old time stays.": "Введите часы от 0 до 23 и минуты от 0 до 59. Иначе останется старое время."
+ "Enter hours from 0 to 23 and minutes from 0 to 59. Otherwise the old time stays.": "Введите часы от 0 до 23 и минуты от 0 до 59. Иначе останется старое время.",
+ "Figure at a BMI of {bmi}": "Фигура при ИМТ {bmi}",
+ "Change the figure": "Сменить фигуру",
+ "Living person": "Живой человек",
+ "3D mannequin": "3D-манекен",
+ "Scanner": "Сканер",
+ "Another person": "Другой человек",
+ "The figure is only a guide, not a photo of your body.": "Фигура примерная, это не фото вашего тела.",
+ "The free view comes back when you leave this screen.": "Бесплатный вид вернётся, когда вы выйдете с этого экрана.",
+ "Unlock with Azqm Pro": "Открыть с Azqm Pro",
+ "Back to the free view": "Вернуть бесплатный вид"
 }

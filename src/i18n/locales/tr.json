@@ -1202,5 +1202,15 @@
  "Time of the meal": "Öğün saati",
  "Hours": "Saat",
  "Minutes": "Dakika",
- "Enter hours from 0 to 23 and minutes from 0 to 59. Otherwise the old time stays.": "0-23 arası saat ve 0-59 arası dakika gir. Yoksa eski saat kalır."
+ "Enter hours from 0 to 23 and minutes from 0 to 59. Otherwise the old time stays.": "0-23 arası saat ve 0-59 arası dakika gir. Yoksa eski saat kalır.",
+ "Figure at a BMI of {bmi}": "VKİ {bmi} için vücut görseli",
+ "Change the figure": "Görseli değiştir",
+ "Living person": "Gerçek insan",
+ "3D mannequin": "3D manken",
+ "Scanner": "Tarayıcı",
+ "Another person": "Başka bir kişi",
+ "The figure is only a guide, not a photo of your body.": "Görsel yalnızca fikir verir, vücudunun fotoğrafı değildir.",
+ "The free view comes back when you leave this screen.": "Bu ekrandan çıkınca ücretsiz görünüm geri gelir.",
+ "Unlock with Azqm Pro": "Azqm Pro ile aç",
+ "Back to the free view": "Ücretsiz görünüme dön"
 }

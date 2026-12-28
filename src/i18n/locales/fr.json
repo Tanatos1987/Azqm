@@ -1202,5 +1202,15 @@
  "Time of the meal": "Heure du repas",
  "Hours": "Heures",
  "Minutes": "Minutes",
- "Enter hours from 0 to 23 and minutes from 0 to 59. Otherwise the old time stays.": "Saisis des heures de 0 à 23 et des minutes de 0 à 59. Sinon, l'ancienne heure reste."
+ "Enter hours from 0 to 23 and minutes from 0 to 59. Otherwise the old time stays.": "Saisis des heures de 0 à 23 et des minutes de 0 à 59. Sinon, l'ancienne heure reste.",
+ "Figure at a BMI of {bmi}": "Silhouette avec un IMC de {bmi}",
+ "Change the figure": "Changer la silhouette",
+ "Living person": "Personne réelle",
+ "3D mannequin": "Mannequin 3D",
+ "Scanner": "Scanner",
+ "Another person": "Autre personne",
+ "The figure is only a guide, not a photo of your body.": "La silhouette est indicative, ce n'est pas une photo de ton corps.",
+ "The free view comes back when you leave this screen.": "La vue gratuite revient quand tu quittes cet écran.",
+ "Unlock with Azqm Pro": "Débloquer avec Azqm Pro",
+ "Back to the free view": "Revenir à la vue gratuite"
 }
