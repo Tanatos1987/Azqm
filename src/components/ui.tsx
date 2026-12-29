@@ -6,8 +6,9 @@ import * as Haptics from 'expo-haptics';
 import { withIconColor } from './iconColor';
 import { LineIcon, type IconKey } from './LineIcon';
 import { useBottomRoom } from '@/hooks/useBottomRoom';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
+  Keyboard,
   KeyboardAvoidingView,
   Modal,
   Platform,
@@ -388,17 +389,34 @@ export function EmptyState({ icon, tint, title, text, children }: { icon?: IconK
   );
 }
 
+/** Android draws an edge-to-edge app behind the keyboard: the sheet has to make room for it itself. The height comes without
+ * the navigation bar. 0 on iOS, where KeyboardAvoidingView does it. */
+function useKeyboardHeight() {
+  const [height, setHeight] = useState(0);
+  useEffect(() => {
+    if (Platform.OS === 'ios') return;
+    const shown = Keyboard.addListener('keyboardDidShow', (e) => setHeight(e.endCoordinates.height));
+    const hidden = Keyboard.addListener('keyboardDidHide', () => setHeight(0));
+    return () => {
+      shown.remove();
+      hidden.remove();
+    };
+  }, []);
+  return height;
+}
+
 /** Bottom sheet built on Modal: tap outside or the back button to close. */
 export function Sheet({ visible, onClose, children, title }: { visible: boolean; onClose: () => void; children: React.ReactNode; title?: string }) {
   const s = useStyles();
   const insets = useSafeAreaInsets();
+  const keyboard = useKeyboardHeight();
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent navigationBarTranslucent>
       <KeyboardAvoidingView style={s.backdrop} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         {/* Full-size tap target behind the sheet: on wide screens the sheet is narrower, so the sides close it too. */}
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
         <View style={{ flex: 1 }} pointerEvents="none" />
-        <View style={[s.sheet, { paddingBottom: insets.bottom + 8 }]}>
+        <View style={[s.sheet, { paddingBottom: insets.bottom + keyboard + 8 }]}>
           <View style={s.handle} />
           {title ? (
             <Txt v="h2" style={{ marginBottom: 12 }}>

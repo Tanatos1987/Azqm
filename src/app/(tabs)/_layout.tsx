@@ -3,6 +3,7 @@ import { Text } from 'react-native';
 import { Tabs, router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AddIcon, AnalysisIcon, FastingIcon, HeartIcon, ProgressIcon, TodayIcon } from '@/components/icons';
+import { TabFreeze } from '@/components/TabFreeze';
 import { usePro } from '@/context/ProContext';
 import { TourTarget } from '@/context/TourContext';
 import { useTheme } from '@/theme/ThemeContext';
@@ -18,11 +19,9 @@ export default function TabsLayout() {
     // Tab screens know they sit above the (floating) tab bar: see useBottomRoom.
     <InTabsContext.Provider value>
       <Tabs
+        screenLayout={({ children }) => <TabFreeze>{children}</TabFreeze>}
         screenOptions={{
           headerShown: false,
-          // Hidden tabs stay mounted; freezing them stops background re-renders (the fasting clock ticks every second,
-          // and every data change would otherwise refetch and redraw all visited tabs), which made switching feel sluggish.
-          freezeOnBlur: true,
           tabBarActiveTintColor: t.c.accent,
           tabBarInactiveTintColor: t.c.textMuted,
           // Deep Glass: a rounded bar floating above the content; the screens leave room for it (Screen, lists).
