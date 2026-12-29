@@ -3,11 +3,11 @@ import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native';
 import { router, useIsFocused } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { Bar, Button, Card, EmptyState, IconButton, Row, Screen, Txt } from '@/components/ui';
-import { ProgressRing } from '@/components/ProgressRing';
 import { MealIcon } from '@/components/LineIcon';
 import { DateSwitcher } from '@/components/DateSwitcher';
 import { FoodEntryRow } from '@/components/FoodEntryRow';
 import { EntrySheet } from '@/components/EntrySheet';
+import { DayCard } from '@/components/today/DayCard';
 import { SupportBanner } from '@/components/SupportNudge';
 import { ChevronRightIcon, CopyIcon, DropletIcon, FastingIcon, HelpIcon, PlusIcon, SettingsIcon, UtensilsIcon, WarningIcon } from '@/components/icons';
 import { TourTarget, useTour, useTourScroller } from '@/context/TourContext';
@@ -68,6 +68,8 @@ export default function TodayScreen() {
   }, [focused, tourSeen, tourActive, startTour]);
 
   const [entries, setEntries] = useState<FoodEntry[]>([]);
+  /** the day `entries` belongs to: `date` changes at once, the entries a moment later */
+  const [loadedDay, setLoadedDay] = useState<string | null>(null);
   const [water, setWater] = useState<HydrationTotals>(EMPTY_WATER);
   const [avg7, setAvg7] = useState<{ kcal: number; days: number }>({ kcal: 0, days: 0 });
   const [yesterdayCount, setYesterdayCount] = useState(0);
@@ -83,6 +85,7 @@ export default function TodayScreen() {
       getEntriesForDate(db, yesterday),
     ]);
     setEntries(e);
+    setLoadedDay(date);
     setWater(h);
     setAvg7({ kcal: week.length ? week.reduce((sum, d) => sum + d.n.kcal, 0) / week.length : 0, days: week.length });
     setYesterdayCount(y.length);
@@ -96,7 +99,6 @@ export default function TodayScreen() {
 
   const totals = useMemo(() => entries.reduce((acc, e) => addNutrients(acc, e.n), emptyNutrients()), [entries]);
   const carbs = diet.carbBasis === 'net' ? netCarbsOf(totals) : totals.carbs;
-  const remaining = goals.calories - totals.kcal;
   const waterGoal = waterGoalMl(profile);
 
   // Only "too much" alerts make sense during the day — "too little" is judged on the Анализ tab over whole days.
@@ -128,8 +130,6 @@ export default function TodayScreen() {
     bump();
     toast.show(tr('{n|Копиран|Копирани} {n} {n|запис|записа} от предишния ден', 'Copied {n} {n|entry|entries} from the previous day', { n }));
   };
-
-  const split = totals.kcal > 0 ? { p: (totals.protein * 4) / totals.kcal, f: (totals.fat * 9) / totals.kcal, c: (carbs * 4) / totals.kcal } : null;
 
   return (
     <Screen
@@ -251,38 +251,18 @@ export default function TodayScreen() {
             <Button label={tr('Към таймера', 'Go to timer')} variant="secondary" small onPress={() => router.navigate('/fasting')} style={{ marginTop: 12, alignSelf: 'flex-start' }} />
           </Card>
         ) : (
-          <Card style={{ marginBottom: 0 }}>
-            <Row gap={16} style={{ alignItems: 'center' }}>
-              <ProgressRing size={136} strokeWidth={13} progress={goals.calories > 0 ? totals.kcal / goals.calories : 0} colors={remaining < 0 ? [t.c.warning, t.c.danger] : t.ring}>
-                <Txt v="h1" num>
-                  {formatNumber(totals.kcal)}
-                </Txt>
-                <Txt v="caption" tone="textMuted">
-                  {tr('от', 'of')} {formatNumber(goals.calories)} {tr('ккал', 'kcal')}
-                </Txt>
-              </ProgressRing>
-              <View style={{ flex: 1, gap: 12 }}>
-                <View>
-                  <Txt v="caption" tone="textMuted">
-                    {remaining >= 0 ? tr('Остават', 'Remaining') : tr('Над целта', 'Over goal')}
-                  </Txt>
-                  <Txt v="h2" num tone={remaining >= 0 ? 'text' : 'warning'}>
-                    {formatNumber(Math.abs(remaining))} {tr('ккал', 'kcal')}
-                  </Txt>
-                </View>
-                <MacroBar label={tr('Протеин', 'Protein')} value={totals.protein} goal={goals.protein} color={t.c.protein} />
-                <MacroBar label={tr('Мазнини', 'Fat')} value={totals.fat} goal={goals.fat} color={t.c.fat} />
-                <MacroBar label={diet.carbBasis === 'net' ? tr('Нетни въгл.', 'Net carbs') : tr('Въглехидрати', 'Carbs')} value={carbs} goal={goals.carbs} color={t.c.carbs} limit={diet.carbCapG != null} />
-              </View>
-            </Row>
-            {split && (
-              <Txt v="caption" tone="textMuted" style={{ marginTop: 14 }}>
-                {tr('Разпределение днес: Б', 'Today’s split: P')} {Math.round(split.p * 100)}% · {tr('М', 'F')} {Math.round(split.f * 100)}% · {tr('В', 'C')} {Math.round(split.c * 100)}% (
-                {tr('цел', 'goal')} {Math.round(diet.split.protein * 100)}/{Math.round(diet.split.fat * 100)}/{Math.round(diet.split.carbs * 100)}) · {tr('Фибри', 'Fiber')}{' '}
-                {formatNumber(totals.fiber)} {tr('г', 'g')}
-              </Txt>
-            )}
-          </Card>
+          <DayCard
+            day={loadedDay}
+            entries={entries}
+            totals={totals}
+            carbs={carbs}
+            goals={goals}
+            diet={diet}
+            focused={focused}
+            activeFast={fasting.active}
+            fastingGoalHours={settings.fastingGoalHours}
+            onEdit={setEditing}
+          />
         )}
       </TourTarget>
 
@@ -397,26 +377,6 @@ export default function TodayScreen() {
 
       <EntrySheet entry={editing} onClose={() => setEditing(null)} />
     </Screen>
-  );
-}
-
-/** `limit`: the goal is a cap (keto-style carbs) — the bar turns red from 85 % of it. */
-function MacroBar({ label, value, goal, color, limit }: { label: string; value: number; goal: number; color: string; limit?: boolean }) {
-  const t = useTheme();
-  const { tr } = useI18n();
-  const near = limit && goal > 0 && value > goal * 0.85;
-  return (
-    <View>
-      <Row style={{ justifyContent: 'space-between', marginBottom: 4 }}>
-        <Txt v="caption" tone="textMuted">
-          {label}
-        </Txt>
-        <Txt v="caption" num style={{ fontSize: 13, fontWeight: '700' }} color={near ? t.c.danger : undefined}>
-          {formatNumber(value)} / {formatNumber(goal)} {tr('г', 'g')}
-        </Txt>
-      </Row>
-      <Bar value={value} max={goal} color={near ? t.c.danger : color} height={8} />
-    </View>
   );
 }
 
