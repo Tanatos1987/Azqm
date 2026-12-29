@@ -1205,7 +1205,7 @@
  "Enter hours from 0 to 23 and minutes from 0 to 59. Otherwise the old time stays.": "0-23 arası saat ve 0-59 arası dakika gir. Yoksa eski saat kalır.",
  "Figure at a BMI of {bmi}": "VKİ {bmi} için vücut görseli",
  "Change the figure": "Görseli değiştir",
- "Living person": "Gerçek insan",
+ "Living person": "Canlı insan",
  "3D mannequin": "3D manken",
  "Scanner": "Tarayıcı",
  "Another person": "Başka bir kişi",
@@ -1233,7 +1233,7 @@
  "Living figure": "Canlı figür",
  "A person who slims and fills out with your weight: at the start, now and at your goal. A guide, not a photo of your body.": "Kilona göre incelen ve dolgunlaşan bir insan: başlangıçta, şimdi ve hedefinde. Yalnızca fikir verir, vücudunun fotoğrafı değildir.",
  "Two more figures": "İki figür daha",
- "A 3D mannequin you turn with your finger and a scanner, on the Progress tab.": "İlerleme sekmesinde parmağınla döndürdüğün bir 3D manken ve bir tarayıcı.",
+ "A 3D mannequin you turn with your finger and a scanner, on the Progress tab (from age 18).": "İlerleme sekmesinde parmağınla döndürdüğün bir 3D manken ve bir tarayıcı (18 yaşından itibaren).",
  "The day as a clock": "Saat olarak gün",
  "24 hours with your meals at their time, your fast, and a hand that shows the calories up to any moment.": "Öğünlerin saatinde, orucun ve herhangi bir ana kadarki kaloriyi gösteren bir ibreyle 24 saat."
 }

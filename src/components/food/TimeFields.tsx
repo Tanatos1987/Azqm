@@ -12,7 +12,7 @@ export function TimeFields({ iso, onChange }: { iso: string; onChange: (at: { h:
   const [h, setH] = useState(() => String(Math.floor(minuteOfDay(iso) / 60)));
   const [m, setM] = useState(() => String(minuteOfDay(iso) % 60).padStart(2, '0'));
   const wrong = parseHm(h, m) == null;
-  const field = { width: 64, textAlign: 'center' as const, ...(wrong && { borderColor: t.c.danger }) };
+  const field = { width: 64, paddingHorizontal: 6, textAlign: 'center' as const, ...(wrong && { borderColor: t.c.danger }) };
 
   return (
     <View style={{ marginBottom: 18 }}>

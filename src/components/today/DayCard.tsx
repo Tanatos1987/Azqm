@@ -5,7 +5,7 @@ import { Card, Row, Segmented, Txt } from '@/components/ui';
 import { usePro } from '@/context/ProContext';
 import { useSettings } from '@/context/SettingsContext';
 import type { Diet } from '@/data/diets';
-import { useFoodLibrary } from '@/hooks/useFoodLibrary';
+import { getFoodById } from '@/data/foods';
 import { useProTry } from '@/hooks/useProTry';
 import type { DailyGoals, FastRecord, FoodCategory, FoodEntry, Nutrients } from '@/types';
 import { formatNumber } from '@/utils/date';
@@ -30,6 +30,9 @@ interface DayCardProps {
   onEdit: (entry: FoodEntry) => void;
 }
 
+/** Own foods, dishes and typed-in food are not in the built-in list: all of them are "custom". */
+const categoryOf = (e: FoodEntry): FoodCategory => (e.foodId && getFoodById(e.foodId)?.category) || 'custom';
+
 /** The day on Today, as a plate (free) or as a clock (Azqm Pro), with the calories and macros below. */
 export function DayCard({ day, entries, totals, carbs, goals, diet, focused, activeFast, fastingGoalHours, onEdit }: DayCardProps) {
   const { tr } = useI18n();
@@ -38,8 +41,6 @@ export function DayCard({ day, entries, totals, carbs, goals, diet, focused, act
   const save = useCallback((view: TodayView) => update({ todayView: view }), [update]);
   const { trying, showBar, choose, stop } = useProTry(PRO_TODAY_VIEWS, save);
   const view = effectiveChoice<TodayView>(todayView, 'plate', PRO_TODAY_VIEWS, isPro, trying);
-  const { getFood } = useFoodLibrary();
-  const categoryOf = useCallback((e: FoodEntry): FoodCategory => getFood(e.foodId)?.category ?? 'custom', [getFood]);
   const [list, setList] = useState<{ title: string; entries: FoodEntry[] } | null>(null);
 
   const open = (title: string, foods: FoodEntry[]) => (foods.length === 1 ? onEdit(foods[0]) : setList({ title, entries: foods }));

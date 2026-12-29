@@ -66,11 +66,33 @@ describe('ring around the plate', () => {
     expect(r.over).toBe(false);
   });
 
-  test('no goal, no calories or no macros: an empty ring, not NaN', () => {
+  test('no goal or no calories: an empty ring, not NaN', () => {
     const none = { protein: 0, fat: 0, carbs: 0 };
-    for (const r of [ringShares(none, 0, 2000), ringShares({ ...none, protein: 4 }, 4, 0), ringShares(none, 300, 2000)]) {
-      expect([r.protein, r.fat, r.carbs]).toEqual([0, 0, 0]);
+    for (const r of [ringShares(none, 0, 2000), ringShares({ ...none, protein: 4 }, 4, 0)]) {
+      expect([r.protein, r.fat, r.carbs, r.rest]).toEqual([0, 0, 0, 0]);
     }
+  });
+
+  test('calories typed in without macros fill the ring too', () => {
+    const lunch = ringShares({ protein: 0, fat: 0, carbs: 0 }, 800, 1600);
+    expect([lunch.protein, lunch.fat, lunch.carbs, lunch.rest]).toEqual([0, 0, 0, 0.5]);
+    // an egg beside it keeps its own small share
+    const withEgg = ringShares({ protein: 25, fat: 50, carbs: 5 }, 880, 1600);
+    expect(withEgg.protein).toBeCloseTo(25 / 1600);
+    expect(withEgg.rest).toBeCloseTo(0.5);
+    expect(withEgg.protein + withEgg.fat + withEgg.carbs + withEgg.rest).toBeCloseTo(880 / 1600);
+  });
+
+  test('a few calories of rounding are not shown as a part of their own', () => {
+    const r = ringShares({ protein: 400, fat: 300, carbs: 270 }, 1000, 2000);
+    expect(r.rest).toBe(0);
+    expect(r.protein + r.fat + r.carbs).toBeCloseTo(0.5);
+  });
+
+  test('macros worth more than the label says still end at the eaten calories', () => {
+    const r = ringShares({ protein: 300, fat: 450, carbs: 350 }, 1000, 2000);
+    expect(r.protein + r.fat + r.carbs).toBeCloseTo(0.5);
+    expect(r.rest).toBe(0);
   });
 });
 

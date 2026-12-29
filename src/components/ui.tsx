@@ -328,7 +328,7 @@ export function Segmented<T extends string>({ options, value, onChange, style }:
         const active = o.value === value;
         return (
           <Pressable key={o.value} onPress={() => onChange(o.value)} style={[s.segment, active && { backgroundColor: t.c.accent }]}>
-            <Txt v="smallStrong" color={active ? t.c.onAccent : t.c.textMuted} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} center>
+            <Txt v="smallStrong" color={active ? t.c.onAccent : t.c.textMuted} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} center>
               {o.label}
             </Txt>
           </Pressable>

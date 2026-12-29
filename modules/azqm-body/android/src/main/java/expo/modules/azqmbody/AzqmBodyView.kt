@@ -37,6 +37,8 @@ class AzqmBodyView(context: Context, appContext: AppContext) : ExpoView(context,
   }
   private var renderer: BodyRenderer? = null
   private var shown = false
+  private var drawn = false
+  private var wasPlaying = false
   private val slop = ViewConfiguration.get(context).scaledTouchSlop
   private val density = resources.displayMetrics.density
   private var downX = 0f
@@ -45,6 +47,9 @@ class AzqmBodyView(context: Context, appContext: AppContext) : ExpoView(context,
   private var turning = false
 
   fun update() {
+    // The screen came back and the surface was never taken away: say "ready" again, the app waits for it.
+    if (playing && !wasPlaying && drawn) post { onReady(emptyMap<String, Any>()) }
+    wasPlaying = playing
     renderer?.show(Figure(kind, if (kind == "person") person else sex), shape, shouldRun())
   }
 
@@ -82,7 +87,7 @@ class AzqmBodyView(context: Context, appContext: AppContext) : ExpoView(context,
   }
 
   override fun onSurfaceTextureAvailable(surface: SurfaceTexture, width: Int, height: Int) {
-    renderer = BodyRenderer(context, surface, width, height, ready = { post { onReady(emptyMap<String, Any>()) } }, fail = { reason -> post { onFail(mapOf("reason" to reason)) } })
+    renderer = BodyRenderer(context, surface, width, height, ready = { post { drawn = true; onReady(emptyMap<String, Any>()) } }, fail = { reason -> post { onFail(mapOf("reason" to reason)) } })
     update()
   }
 
@@ -93,6 +98,7 @@ class AzqmBodyView(context: Context, appContext: AppContext) : ExpoView(context,
   override fun onSurfaceTextureDestroyed(surface: SurfaceTexture): Boolean {
     val old = renderer ?: return true
     renderer = null
+    drawn = false
     old.quit()
     // The renderer may be in the middle of a picture; it frees the surface itself when it is done.
     return false

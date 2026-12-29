@@ -1205,7 +1205,7 @@
  "Enter hours from 0 to 23 and minutes from 0 to 59. Otherwise the old time stays.": "Saisis des heures de 0 à 23 et des minutes de 0 à 59. Sinon, l'ancienne heure reste.",
  "Figure at a BMI of {bmi}": "Silhouette avec un IMC de {bmi}",
  "Change the figure": "Changer la silhouette",
- "Living person": "Personne réelle",
+ "Living person": "Personne vivante",
  "3D mannequin": "Mannequin 3D",
  "Scanner": "Scanner",
  "Another person": "Autre personne",
@@ -1233,7 +1233,7 @@
  "Living figure": "Silhouette vivante",
  "A person who slims and fills out with your weight: at the start, now and at your goal. A guide, not a photo of your body.": "Une personne qui s'affine et s'arrondit avec ton poids : au début, maintenant et à ton objectif. Un repère, pas une photo de ton corps.",
  "Two more figures": "Deux autres silhouettes",
- "A 3D mannequin you turn with your finger and a scanner, on the Progress tab.": "Un mannequin 3D que tu tournes du doigt et un scanner, dans l'onglet des progrès.",
+ "A 3D mannequin you turn with your finger and a scanner, on the Progress tab (from age 18).": "Un mannequin 3D que tu tournes du doigt et un scanner, dans l'onglet des progrès (à partir de 18 ans).",
  "The day as a clock": "La journée en horloge",
  "24 hours with your meals at their time, your fast, and a hand that shows the calories up to any moment.": "24 heures avec tes repas à leur heure, ton jeûne et une aiguille qui montre les calories jusqu'à n'importe quel moment."
 }

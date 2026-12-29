@@ -53,7 +53,7 @@ export const PRO_FEATURES = {
   body: (): Perk => ({
     icon: 'user',
     title: tr('Още две фигури', 'Two more figures'),
-    text: tr('3D манекен, който въртиш с пръст, и скенер в „Прогрес“.', 'A 3D mannequin you turn with your finger and a scanner, on the Progress tab.'),
+    text: tr('3D манекен, който въртиш с пръст, и скенер в „Прогрес“ (от 18 години).', 'A 3D mannequin you turn with your finger and a scanner, on the Progress tab (from age 18).'),
   }),
   clock: (): Perk => ({
     icon: 'clock',

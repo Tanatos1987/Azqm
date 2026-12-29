@@ -47,7 +47,7 @@ function Tile({ label, value, goal, color, limit }: { label: string; value: numb
   const near = limit && goal > 0 && value > goal * 0.85;
   return (
     <View style={s.tile}>
-      <Txt v="caption" tone="textMuted" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+      <Txt v="caption" tone="textMuted" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.55}>
         {label}
       </Txt>
       <Txt v="h3" num numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} color={near ? t.c.danger : undefined}>

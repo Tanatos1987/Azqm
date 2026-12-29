@@ -5,7 +5,7 @@ import Svg, { Circle, G } from 'react-native-svg';
 import { Chip, Row, Txt } from '@/components/ui';
 import { categoryLabel } from '@/data/foods';
 import { PLATE_PICTURE, PLATE_PIECES } from '@/data/platePieces';
-import { useReduceMotion } from '@/hooks/useReduceMotion';
+import { useReduceMotion } from '@/hooks/useAccessibility';
 import { useTween } from '@/hooks/useTween';
 import { makeStyles, useTheme } from '@/theme/ThemeContext';
 import type { FoodCategory, FoodEntry, MealType, Nutrients } from '@/types';
@@ -36,6 +36,8 @@ const RING = 9;
 export function Plate({ day, entries, totals, carbs, goalKcal, focused, categoryOf, onOpen }: PlateProps) {
   const s = useStyles();
   const { tr } = useI18n();
+  // Asked here and not by each piece: a new piece must know it before it falls.
+  const still = useReduceMotion();
   const [meal, setMeal] = useState<MealType | null>(null);
   const [width, setWidth] = useState(0);
   const [seen, setSeen] = useState<{ view: PlateView | null; falling: string[] }>({ view: null, falling: [] });
@@ -56,7 +58,7 @@ export function Plate({ day, entries, totals, carbs, goalKcal, focused, category
   const slots = plateSlots(pieces.length);
   const show = (p: PlatePiece) => onOpen(categoryLabel(p.key), p.entries);
   const piece = (p: PlatePiece, x: number, y: number, size: number) =>
-    !waiting.includes(p.key) && <Piece key={`${view.scope}|${p.key}`} piece={p} x={x} y={y} size={size} order={seen.falling.indexOf(p.key)} onPress={() => show(p)} />;
+    !waiting.includes(p.key) && <Piece key={`${view.scope}|${p.key}`} piece={p} x={x} y={y} size={size} order={seen.falling.indexOf(p.key)} still={still} onPress={() => show(p)} />;
 
   return (
     <View onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
@@ -113,12 +115,14 @@ function MacroRing({ size, totals, carbs, goalKcal }: { size: number; totals: Nu
   const protein = useTween(target.protein, 700, 0);
   const fat = useTween(target.fat, 700, 0);
   const carb = useTween(target.carbs, 700, 0);
+  const rest = useTween(target.rest, 700, 0);
   const r = (size - RING) / 2;
   const round = 2 * Math.PI * r;
   const arcs = [
     { from: 0, part: protein, color: t.c.protein },
     { from: protein, part: fat, color: t.c.fat },
     { from: protein + fat, part: carb, color: t.c.carbs },
+    { from: protein + fat + carb, part: rest, color: t.c.textMuted },
   ];
   return (
     <View accessible accessibilityRole="image" accessibilityLabel={tr('{kcal} от {goal} ккал', '{kcal} of {goal} kcal', { kcal: formatNumber(totals.kcal), goal: formatNumber(goalKcal) })}>
@@ -135,9 +139,8 @@ function MacroRing({ size, totals, carbs, goalKcal }: { size: number; totals: Nu
 }
 
 /** `order`: its turn in falling onto the plate, -1 when it has been lying there. x and y are its middle. */
-function Piece({ piece, x, y, size, order, onPress }: { piece: PlatePiece; x: number; y: number; size: number; order: number; onPress: () => void }) {
+function Piece({ piece, x, y, size, order, still, onPress }: { piece: PlatePiece; x: number; y: number; size: number; order: number; still: boolean; onPress: () => void }) {
   const { tr } = useI18n();
-  const still = useReduceMotion();
   // Fixed layout size, moved and scaled by transforms only, so a new neighbour makes it slide aside smoothly.
   const [base] = useState(size);
   const [fall] = useState(() => new Animated.Value(order >= 0 ? 0 : 1));

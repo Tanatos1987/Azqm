@@ -41,16 +41,22 @@ export function BodyFigure({ bmi, sex, age, size = 240, fromBmi, style }: BodyFi
   const { isPro } = usePro();
   const focused = useIsFocused();
   const [ready, setReady] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<BodyStyle | null>(null);
+  const [wasFocused, setWasFocused] = useState(focused);
+  // Every time the screen is opened: the change from `fromBmi` plays again, and a figure that failed gets another try.
+  if (focused !== wasFocused) {
+    setWasFocused(focused);
+    if (focused) {
+      setReady(false);
+      setFailed(null);
+    }
+  }
 
   if (!AzqmBodyView || !isAdult(age)) return <DrawnFigure bmi={bmi} sex={sex} size={size} fromBmi={fromBmi} />;
 
   const look = effectiveChoice<BodyStyle>(bodyStyle, 'person', PRO_BODY_STYLES, isPro, style ?? null);
   const person = personFor(sex, age, bodyPerson);
   const box = { width: (size * 2) / 3, height: size };
-  // A phone whose graphics chip gives up still gets the person, just not reshaped.
-  if (failed) return <Image source={FIGURE_PICTURES[person]} style={box} resizeMode="contain" />;
-
   return (
     <View
       accessible
@@ -59,16 +65,21 @@ export function BodyFigure({ bmi, sex, age, size = 240, fromBmi, style }: BodyFi
       // The scanner is made of light and cannot be seen on a light card.
       style={[box, look === 'scan' && !t.dark && { backgroundColor: '#15181D', borderRadius: t.shape.radius, overflow: 'hidden' }]}
     >
-      <AzqmBodyView
-        style={{ flex: 1 }}
-        kind={look}
-        person={person}
-        sex={sex}
-        shape={shapeOf(look, ready ? bmi : (fromBmi ?? bmi))}
-        playing={focused}
-        onReady={() => setReady(true)}
-        onFail={() => setFailed(true)}
-      />
+      {failed === look ? (
+        // A phone whose graphics chip gives up still gets the person, just not reshaped.
+        <Image source={FIGURE_PICTURES[person]} style={{ width: '100%', height: '100%' }} resizeMode="contain" />
+      ) : (
+        <AzqmBodyView
+          style={{ flex: 1 }}
+          kind={look}
+          person={person}
+          sex={sex}
+          shape={shapeOf(look, ready ? bmi : (fromBmi ?? bmi))}
+          playing={focused}
+          onReady={() => setReady(true)}
+          onFail={() => setFailed(look)}
+        />
+      )}
     </View>
   );
 }

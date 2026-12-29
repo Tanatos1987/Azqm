@@ -54,31 +54,43 @@ internal class PersonScene(private val context: Context, private val id: String,
   override fun setLive(live: Boolean) {
     this.live = live
     if (live && hasFilm && player == null) openFilm()
-    if (prepared) player?.run { if (live) start() else pause() }
+    if (prepared) withFilm { if (live) it.start() else it.pause() }
+  }
+
+  /** The video system may give up at any moment; then the still takes over. */
+  private fun withFilm(use: (MediaPlayer) -> Unit) {
+    try {
+      player?.let(use)
+    } catch (e: Exception) {
+      Log.w("AzqmBody", "Film $id", e)
+      closeFilm()
+    }
   }
 
   /** A film that cannot be played is not an error: the still keeps breathing. */
   private fun openFilm() {
-    try {
+    // Set before anything can go wrong, so that [closeFilm] frees it and it is not tried again and again.
+    player = MediaPlayer()
+    withFilm {
       val name = IntArray(1)
       GLES20.glGenTextures(1, name, 0)
       textures[3] = name[0]
       GLES20.glActiveTexture(GLES20.GL_TEXTURE3)
       GLES20.glBindTexture(GLES11Ext.GL_TEXTURE_EXTERNAL_OES, name[0])
       smooth(GLES11Ext.GL_TEXTURE_EXTERNAL_OES)
-      val target = SurfaceTexture(name[0]).also { film = it }
+      val target = SurfaceTexture(name[0]).also { made -> film = made }
       target.setOnFrameAvailableListener({
         newFrame = true
         onFrame()
       }, handler)
-      player = MediaPlayer().apply {
-        context.assets.openFd("body/$id.mp4").use { setDataSource(it.fileDescriptor, it.startOffset, it.length) }
-        setSurface(Surface(target).also { filmSurface = it })
+      it.apply {
+        context.assets.openFd("body/$id.mp4").use { file -> setDataSource(file.fileDescriptor, file.startOffset, file.length) }
+        setSurface(Surface(target).also { made -> filmSurface = made })
         isLooping = true
         setVolume(0f, 0f)
         setOnPreparedListener {
           prepared = true
-          if (live) it.start()
+          if (live) withFilm { ready -> ready.start() }
         }
         setOnErrorListener { _, what, extra ->
           Log.w("AzqmBody", "Film $id: $what/$extra")
@@ -87,9 +99,6 @@ internal class PersonScene(private val context: Context, private val id: String,
         }
         prepareAsync()
       }
-    } catch (e: Exception) {
-      Log.w("AzqmBody", "Film $id", e)
-      closeFilm()
     }
   }
 

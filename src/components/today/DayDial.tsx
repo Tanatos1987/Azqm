@@ -7,11 +7,12 @@ import { useDataRefresh } from '@/context/DataRefreshContext';
 import { categoryLabel } from '@/data/foods';
 import { PLATE_PIECES } from '@/data/platePieces';
 import { getFastsBetween } from '@/db/queries';
+import { useScreenReader } from '@/hooks/useAccessibility';
 import { formatDuration } from '@/hooks/useFasting';
 import { useTheme } from '@/theme/ThemeContext';
 import type { FastRecord, FoodCategory, FoodEntry } from '@/types';
 import { dateOf, formatNumber, minuteOfDay, shiftDateKey, todayKey } from '@/utils/date';
-import { angleOf, clockNote, fastArcs, kcalUntil, mealsOnDial, minuteAt } from '@/utils/dayClock';
+import { LAST_MINUTE, angleOf, clockNote, fastArcs, kcalUntil, mealsOnDial, minuteAt, onRing, passed } from '@/utils/dayClock';
 import { useI18n } from '@/i18n';
 
 interface DayDialProps {
@@ -31,7 +32,6 @@ const PIECE = 44;
 const KNOB = 28;
 /** a finger that moved less than this tapped; more, and it drags the hand */
 const DRAG = 6;
-const LAST = 1435;
 
 const hm = (minute: number) => `${Math.floor(minute / 60)}:${String(minute % 60).padStart(2, '0')}`;
 
@@ -41,6 +41,7 @@ export function DayDial({ day, entries, focused, active, goalHours, categoryOf, 
   const { tr } = useI18n();
   const db = useSQLiteContext();
   const { version } = useDataRefresh();
+  const reader = useScreenReader();
   const [width, setWidth] = useState(0);
   const [now, setNow] = useState(() => new Date());
   const [fasts, setFasts] = useState<FastRecord[]>([]);
@@ -69,7 +70,7 @@ export function DayDial({ day, entries, focused, active, goalHours, categoryOf, 
 
   const isToday = day === todayKey();
   const chosen = picked != null && picked.day === day;
-  const minute = chosen ? picked.minute : isToday ? minuteOfDay(now.toISOString()) : LAST;
+  const minute = chosen ? picked.minute : isToday ? minuteOfDay(now.toISOString()) : LAST_MINUTE;
   const kcal = kcalUntil(entries, minute);
   const meals = mealsOnDial(entries, categoryOf);
   const note = clockNote({ isToday, active, entries, goalHours, now });
@@ -90,6 +91,23 @@ export function DayDial({ day, entries, focused, active, goalHours, categoryOf, 
   const point = (e: GestureResponderEvent) => ({ x: e.nativeEvent.locationX, y: e.nativeEvent.locationY });
   const hand = at(minute);
 
+  // The finger layer lies over the meals and opens them itself, so that a drag may start on one. A screen reader finds only
+  // what is on top: for it the meals come last.
+  const mealButtons = meals.map((m) => {
+    const p = at(m.minute);
+    return (
+      <Pressable
+        key={m.minute}
+        onPress={() => onOpen(hm(m.minute), m.entries)}
+        accessibilityRole="button"
+        accessibilityLabel={`${hm(m.minute)}, ${categoryLabel(m.key)}, ${formatNumber(m.kcal)} ${tr('ккал', 'kcal')}`}
+        style={{ position: 'absolute', left: p.x - PIECE / 2, top: p.y - PIECE / 2, width: PIECE, height: PIECE, opacity: passed(m.minute, minute) ? 1 : 0.35 }}
+      >
+        <Image source={PLATE_PIECES[m.key]} style={{ width: PIECE, height: PIECE }} resizeMode="contain" />
+      </Pressable>
+    );
+  });
+
   const text = `${hm(minute)}, ${formatNumber(kcal)} ${tr('ккал', 'kcal')}`;
   return (
     <View onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
@@ -109,20 +127,7 @@ export function DayDial({ day, entries, focused, active, goalHours, categoryOf, 
               );
             })}
           </Svg>
-          {meals.map((m) => {
-            const p = at(m.minute);
-            return (
-              <Pressable
-                key={m.minute}
-                onPress={() => onOpen(hm(m.minute), m.entries)}
-                accessibilityRole="button"
-                accessibilityLabel={`${hm(m.minute)}, ${categoryLabel(m.key)}, ${formatNumber(m.kcal)} ${tr('ккал', 'kcal')}`}
-                style={{ position: 'absolute', left: p.x - PIECE / 2, top: p.y - PIECE / 2, width: PIECE, height: PIECE, opacity: m.minute <= minute ? 1 : 0.35 }}
-              >
-                <Image source={PLATE_PIECES[m.key]} style={{ width: PIECE, height: PIECE }} resizeMode="contain" />
-              </Pressable>
-            );
-          })}
+          {!reader && mealButtons}
           <View
             pointerEvents="none"
             style={{ position: 'absolute', left: hand.x - KNOB / 2, top: hand.y - KNOB / 2, width: KNOB, height: KNOB, borderRadius: KNOB / 2, backgroundColor: t.c.text, borderWidth: 4, borderColor: t.c.bg }}
@@ -135,10 +140,10 @@ export function DayDial({ day, entries, focused, active, goalHours, categoryOf, 
             accessibilityLabel={tr('Стрелка на деня', 'Hand of the day')}
             accessibilityValue={{ text }}
             accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
-            onAccessibilityAction={(e) => move(Math.max(0, Math.min(minute + (e.nativeEvent.actionName === 'increment' ? 30 : -30), LAST)))}
+            onAccessibilityAction={(e) => move(Math.max(0, Math.min(minute + (e.nativeEvent.actionName === 'increment' ? 30 : -30), LAST_MINUTE)))}
             onStartShouldSetResponder={(e) => {
               const p = point(e);
-              return Math.hypot(p.x - c, p.y - c) > r - BAND - 8;
+              return onRing(p.x - c, p.y - c, r);
             }}
             onResponderGrant={(e) => {
               touch.current = { ...point(e), dragging: false };
@@ -159,6 +164,7 @@ export function DayDial({ day, entries, focused, active, goalHours, categoryOf, 
             }}
             onResponderTerminationRequest={() => false}
           />
+          {reader && mealButtons}
           <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' }}>
             <Txt v="display" num>
               {hm(minute)}

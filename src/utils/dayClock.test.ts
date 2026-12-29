@@ -2,7 +2,7 @@ import { describe, expect, test } from '@jest/globals';
 import type { FastRecord, FoodEntry } from '@/types';
 import { emptyNutrients } from '@/data/nutrients';
 import { withTime } from './date';
-import { angleOf, clockNote, fastArcs, kcalUntil, mealsOnDial, minuteAt } from './dayClock';
+import { LAST_MINUTE, angleOf, clockNote, fastArcs, kcalUntil, mealsOnDial, minuteAt, onRing, passed } from './dayClock';
 
 const DAY = '2026-01-05';
 /** entries of the day as [minute, kcal] */
@@ -48,6 +48,25 @@ test('calories up to the hand, the same minute included', () => {
   ]);
   expect(kcalUntil(day, 780)).toBe(800);
   expect(kcalUntil(day, 779)).toBe(300);
+});
+
+test('the last place of the hand is the end of the day: food at 23:58 counts', () => {
+  const day = at([
+    [780, 500],
+    [1438, 200],
+  ]);
+  expect(kcalUntil(day, LAST_MINUTE)).toBe(700);
+  expect(passed(1438, LAST_MINUTE)).toBe(true);
+  expect(kcalUntil(day, LAST_MINUTE - 5)).toBe(500);
+  expect(passed(1438, LAST_MINUTE - 5)).toBe(false);
+});
+
+test('only a finger on the ring moves the hand: the middle and the corners of the square scroll the page', () => {
+  const r = 140;
+  expect(onRing(0, -r, r)).toBe(true);
+  expect(onRing(r + 18, 0, r)).toBe(true);
+  expect(onRing(20, 20, r)).toBe(false);
+  expect(onRing(r + 15, r + 15, r)).toBe(false);
 });
 
 describe('fasting on the dial', () => {

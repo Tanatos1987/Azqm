@@ -27,12 +27,14 @@ export function plateOf(entries: FoodEntry[], categoryOf: (e: FoodEntry) => Food
 
 /**
  * The ring around the plate as parts of the full circle: together eaten ÷ goal (never more than one circle), split by
- * the calories each macro gave.
+ * the calories each macro gave. `rest`: calories without macros (typed in by hand, alcohol); under 5 % is only rounding.
  */
 export function ringShares(kcal: { protein: number; fat: number; carbs: number }, totalKcal: number, goalKcal: number) {
   const macros = kcal.protein + kcal.fat + kcal.carbs;
-  const k = goalKcal > 0 && macros > 0 ? Math.min(totalKcal / goalKcal, 1) / macros : 0;
-  return { protein: kcal.protein * k, fat: kcal.fat * k, carbs: kcal.carbs * k, over: goalKcal > 0 && totalKcal > goalKcal };
+  const gap = totalKcal - macros;
+  const rest = gap > totalKcal * 0.05 ? gap : 0;
+  const k = goalKcal > 0 && macros + rest > 0 ? Math.min(totalKcal / goalKcal, 1) / (macros + rest) : 0;
+  return { protein: kcal.protein * k, fat: kcal.fat * k, carbs: kcal.carbs * k, rest: rest * k, over: goalKcal > 0 && totalKcal > goalKcal };
 }
 
 /** Centre and width of a piece as parts of the plate's width. */

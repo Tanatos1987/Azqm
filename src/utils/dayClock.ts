@@ -5,6 +5,8 @@ import { plateOf, type PlatePiece } from './plate';
 const DAY_MIN = 1440;
 /** the hand moves in steps of 5 minutes */
 const STEP = 5;
+/** the last place of the hand; it stands for the end of the day */
+export const LAST_MINUTE = DAY_MIN - STEP;
 
 /** Place on the 24-hour dial: midnight on top, clockwise, degrees. */
 export function angleOf(minute: number): number {
@@ -16,11 +18,22 @@ export function minuteAt(x: number, y: number): number {
   const turn = Math.atan2(x, -y) / (2 * Math.PI);
   const minute = Math.round(((turn + 1) % 1) * (DAY_MIN / STEP)) * STEP;
   // Just before midnight rounds up to the next day; the hand stays on this one.
-  return Math.min(minute, DAY_MIN - STEP);
+  return Math.min(minute, LAST_MINUTE);
+}
+
+/** Is a finger at (x, y) from the centre on the ring? The middle and the corners around it leave the page to scroll. */
+export function onRing(x: number, y: number, radius: number): boolean {
+  const away = Math.hypot(x, y);
+  return away > radius - 32 && away < radius + 26;
+}
+
+/** Has the hand reached this minute? */
+export function passed(minute: number, hand: number): boolean {
+  return minute <= hand || hand >= LAST_MINUTE;
 }
 
 export function kcalUntil(entries: FoodEntry[], minute: number): number {
-  return entries.reduce((sum, e) => (minuteOfDay(e.timeIso) <= minute ? sum + e.n.kcal : sum), 0);
+  return entries.reduce((sum, e) => (passed(minuteOfDay(e.timeIso), minute) ? sum + e.n.kcal : sum), 0);
 }
 
 /** foods logged within this many minutes of the first one are one meal */

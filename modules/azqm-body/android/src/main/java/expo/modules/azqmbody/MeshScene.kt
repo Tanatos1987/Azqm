@@ -104,11 +104,16 @@ internal class MeshScene(context: Context, who: String, private val scan: Boolea
       val nx = uy * vz - uz * vy
       val ny = uz * vx - ux * vz
       val nz = ux * vy - uy * vx
-      for (p in intArrayOf(a, b, c)) {
-        normal[p] += nx
-        normal[p + 1] += ny
-        normal[p + 2] += nz
-      }
+      // Written out: this runs for 30 000 triangles in every picture while the body changes.
+      normal[a] += nx
+      normal[a + 1] += ny
+      normal[a + 2] += nz
+      normal[b] += nx
+      normal[b + 1] += ny
+      normal[b + 2] += nz
+      normal[c] += nx
+      normal[c + 1] += ny
+      normal[c + 2] += nz
     }
     for (i in 0 until count * 3 step 3) {
       val l = max(sqrt(normal[i] * normal[i] + normal[i + 1] * normal[i + 1] + normal[i + 2] * normal[i + 2]), 1e-12f)
