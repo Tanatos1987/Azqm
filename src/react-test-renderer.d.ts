@@ -3,6 +3,8 @@ declare module 'react-test-renderer' {
   import type { ComponentType, ReactElement } from 'react';
 
   export interface ReactTestInstance {
+    parent: ReactTestInstance | null;
+    children: (ReactTestInstance | string)[];
     type: unknown;
     props: any;
     findAll(match: (node: ReactTestInstance) => boolean): ReactTestInstance[];

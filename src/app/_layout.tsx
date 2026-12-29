@@ -100,6 +100,9 @@ function RootNavigator() {
           <Stack.Screen name="profile" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
           <Stack.Screen name="support" />
           <Stack.Screen name="help" />
+          <Stack.Screen name="activity" />
+          <Stack.Screen name="activity-run" />
+          <Stack.Screen name="movement" />
           <Stack.Screen name="measurements" />
           <Stack.Screen name="recipes" />
           <Stack.Screen name="recipe" />

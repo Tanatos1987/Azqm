@@ -53,6 +53,7 @@ interface MovementValue {
   pause: () => Promise<void>;
   resume: () => Promise<void>;
   setTempo: (tempo: Tempo) => Promise<void>;
+  setTarget: (minutes: number) => Promise<void>;
   /** Saves the running activity; `minutes` instead of the measured time. Null when there was nothing to save. */
   finish: (minutes?: number) => Promise<ActivityEntry | null>;
   cancel: () => Promise<void>;
@@ -274,6 +275,7 @@ export function MovementProvider({ children }: { children: React.ReactNode }) {
       pause: () => change(Run.pauseRun),
       resume: () => change(Run.resumeRun),
       setTempo: (tempo) => change((r, now) => Run.setTempo(r, tempo, now)),
+      setTarget: (targetMin) => change((r) => ({ ...r, targetMin })),
       finish,
       cancel: () => setRun(null),
       add,
