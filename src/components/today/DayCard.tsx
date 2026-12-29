@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { View } from 'react-native';
+import { PlusLine } from '@/components/movement/PlusLine';
 import { ProTryBar } from '@/components/ProTryBar';
 import { Card, Row, Segmented, Txt } from '@/components/ui';
 import { usePro } from '@/context/ProContext';
@@ -23,6 +24,8 @@ interface DayCardProps {
   totals: Nutrients;
   carbs: number;
   goals: DailyGoals;
+  /** kcal that movement adds to the day's goal; the macros keep the goal of the profile */
+  plus: number;
   diet: Diet;
   focused: boolean;
   activeFast: FastRecord | null;
@@ -34,7 +37,7 @@ interface DayCardProps {
 const categoryOf = (e: FoodEntry): FoodCategory => (e.foodId && getFoodById(e.foodId)?.category) || 'custom';
 
 /** The day on Today, as a plate (free) or as a clock (Azqm Pro), with the calories and macros below. */
-export function DayCard({ day, entries, totals, carbs, goals, diet, focused, activeFast, fastingGoalHours, onEdit }: DayCardProps) {
+export function DayCard({ day, entries, totals, carbs, goals, plus, diet, focused, activeFast, fastingGoalHours, onEdit }: DayCardProps) {
   const { tr } = useI18n();
   const { isPro } = usePro();
   const { todayView, update } = useSettings();
@@ -44,7 +47,8 @@ export function DayCard({ day, entries, totals, carbs, goals, diet, focused, act
   const [list, setList] = useState<{ title: string; entries: FoodEntry[] } | null>(null);
 
   const open = (title: string, foods: FoodEntry[]) => (foods.length === 1 ? onEdit(foods[0]) : setList({ title, entries: foods }));
-  const remaining = goals.calories - totals.kcal;
+  const goalKcal = goals.calories + plus;
+  const remaining = goalKcal - totals.kcal;
   const shared = { day, entries, focused, categoryOf, onOpen: open };
 
   return (
@@ -59,14 +63,14 @@ export function DayCard({ day, entries, totals, carbs, goals, diet, focused, act
             { label: isPro ? tr('Часовник', 'Clock') : `${tr('Часовник', 'Clock')} · Pro`, value: 'clock' },
           ]}
         />
-        {view === 'clock' ? <DayDial {...shared} active={activeFast} goalHours={fastingGoalHours} /> : <Plate {...shared} totals={totals} carbs={carbs} goalKcal={goals.calories} />}
+        {view === 'clock' ? <DayDial {...shared} active={activeFast} goalHours={fastingGoalHours} /> : <Plate {...shared} totals={totals} carbs={carbs} goalKcal={goalKcal} />}
         <Row style={{ justifyContent: 'space-between', alignItems: 'flex-end', marginTop: 10 }}>
           <View style={{ flexShrink: 1 }}>
             <Txt v="h1" num>
               {formatNumber(totals.kcal)}
             </Txt>
             <Txt v="caption" tone="textMuted">
-              {tr('от', 'of')} {formatNumber(goals.calories)} {tr('ккал', 'kcal')}
+              {tr('от', 'of')} {formatNumber(goalKcal)} {tr('ккал', 'kcal')}
             </Txt>
           </View>
           <View style={{ alignItems: 'flex-end', flexShrink: 1 }}>
@@ -78,6 +82,7 @@ export function DayCard({ day, entries, totals, carbs, goals, diet, focused, act
             </Txt>
           </View>
         </Row>
+        {plus > 0 && <PlusLine plus={plus} />}
         <MacroTiles totals={totals} carbs={carbs} goals={goals} diet={diet} />
       </Card>
       {showBar && <ProTryBar title={tr('Часовник', 'Clock')} onBack={stop} />}

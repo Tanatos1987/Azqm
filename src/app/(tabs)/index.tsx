@@ -8,6 +8,7 @@ import { DateSwitcher } from '@/components/DateSwitcher';
 import { FoodEntryRow } from '@/components/FoodEntryRow';
 import { EntrySheet } from '@/components/EntrySheet';
 import { DayCard } from '@/components/today/DayCard';
+import { MovementCard } from '@/components/movement/MovementCard';
 import { SupportBanner } from '@/components/SupportNudge';
 import { ChevronRightIcon, CopyIcon, DropletIcon, FastingIcon, HelpIcon, PlusIcon, SettingsIcon, UtensilsIcon, WarningIcon } from '@/components/icons';
 import { TourTarget, useTour, useTourScroller } from '@/context/TourContext';
@@ -15,6 +16,7 @@ import { useSettings } from '@/context/SettingsContext';
 import { useAppUpdate } from '@/hooks/useAppUpdate';
 import { useProfile } from '@/context/ProfileContext';
 import { useDataRefresh } from '@/context/DataRefreshContext';
+import { useDayMovement } from '@/context/MovementContext';
 import { useSelectedDate } from '@/context/SelectedDateContext';
 import { useToast } from '@/context/ToastContext';
 import { formatDuration, useFasting } from '@/hooks/useFasting';
@@ -42,6 +44,7 @@ export default function TodayScreen() {
   const { date } = useSelectedDate();
   const toast = useToast();
   const { lang, tr } = useI18n();
+  const { movement, activities, plus } = useDayMovement(date);
   const fasting = useFasting(30000);
   const diet = getDiet(settings.dietId);
   const tour = useTour();
@@ -257,6 +260,7 @@ export default function TodayScreen() {
             totals={totals}
             carbs={carbs}
             goals={goals}
+            plus={plus}
             diet={diet}
             focused={focused}
             activeFast={fasting.active}
@@ -316,6 +320,8 @@ export default function TodayScreen() {
           </Card>
         </Row>
       </TourTarget>
+
+      {date <= todayKey() && <MovementCard date={date} movement={movement} activities={activities} />}
 
       {alerts.length > 0 && (
         <Card style={{ backgroundColor: t.c.warningSoft }} onPress={() => router.navigate('/analysis')}>

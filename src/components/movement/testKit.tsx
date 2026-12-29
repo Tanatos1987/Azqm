@@ -2,7 +2,8 @@
 import type { ReactElement } from 'react';
 import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
 
-const textOf = (n: ReactTestInstance | string): string => (typeof n === 'string' ? n : n.children.map(textOf).join(''));
+/** Numbers have a non-breaking space between the thousands; here it is a plain one. */
+const textOf = (n: ReactTestInstance | string): string => (typeof n === 'string' ? n.replace(/\u00a0/g, ' ') : n.children.map(textOf).join(''));
 
 export class Rendered {
   tree!: ReactTestRenderer;
