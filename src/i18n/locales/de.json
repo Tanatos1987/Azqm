@@ -1280,7 +1280,7 @@
  "{n} km": "{n} km",
  "{n} min of activity": "{n} Min. Aktivität",
  "Android doesn’t let Azqm count your steps. Allow “Physical activity” in the phone’s settings.": "Android lässt Azqm deine Schritte nicht zählen. Erlaube „Körperliche Aktivitäten“ in den Handy-Einstellungen.",
- "Your phone can count your steps by itself. The data stays on it.": "Dein Handy kann deine Schritte selbst zählen. Die Daten bleiben darauf.",
+ "Your phone can count your steps by itself, also while Azqm is closed. The data stays on it.": "Dein Handy kann deine Schritte selbst zählen, auch wenn Azqm geschlossen ist. Die Daten bleiben darauf.",
  "Turn on steps": "Schritte einschalten",
  "counted automatically": "werden automatisch gezählt",
  "Running: {name}, {n} min": "Läuft: {name}, {n} Min.",

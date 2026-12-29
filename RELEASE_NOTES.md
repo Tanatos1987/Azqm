@@ -1,3 +1,25 @@
+## Azqm 1.7.0
+
+**Инсталиране:** от Google Play. `Azqm.aab` е за качване в Play Console и не се инсталира на телефона.
+
+### Какво е новото
+- **Движение в „Днес“:** крачките за деня, изгорените калории, километрите и дейностите.
+- **Крачкомер:** брои телефонът, и при затворено приложение. Без акаунт, без GPS и без постоянно известие; данните остават на телефона. Включва се с бутон, никой не е питан предварително.
+- **36 дейности** (спорт, навън, вкъщи) в три темпа: с таймер, който върви и при затворено приложение, или с минути на ръка. Крачките по време на дейност не се броят два пъти.
+- **Калориите за деня** растат само с това, което е над активността в профила, и никога не намаляват. Изключва се от Настройки.
+- **Приспособления (Widgets):** малко с крачките и изгорените калории; голямо с оставащите калории и бутони „Храна“ и „Дейност“ (Pro).
+- **Последните 7 дни** са безплатни, графиките по седмици и месеци са Pro.
+- **Excel:** лист „Движение“ и колони „Крачки“ и „Изгорени от движение“ в „По дни“.
+
+### What's new
+- **Movement on Today:** the steps of the day, calories burned, kilometres and activities.
+- **Step counter:** the phone counts, also while the app is closed. No account, no GPS and no permanent notification; the data stays on the phone. It is turned on with a button, nobody is asked beforehand.
+- **36 activities** (sport, outdoors, at home) at three paces: with a timer that keeps going when the app is closed, or with minutes entered by hand. Steps made during an activity are not counted twice.
+- **The calories of the day** go up only by what is beyond the activity level of the profile and never go down. Can be switched off in Settings.
+- **Widgets:** a small one with steps and calories burned; a big one with the calories left and "Food" and "Activity" buttons (Pro).
+- **The last 7 days** are free, charts by weeks and months are Pro.
+- **Excel:** a sheet "Movement" and the columns "Steps" and "Burned by moving" in "By day".
+
 ## Azqm 1.6.0
 
 **Инсталиране:** от Google Play. `Azqm.aab` е за качване в Play Console и не се инсталира на телефона.

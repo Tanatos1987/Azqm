@@ -1280,7 +1280,7 @@
  "{n} km": "{n} km",
  "{n} min of activity": "{n} dk aktivite",
  "Android doesn’t let Azqm count your steps. Allow “Physical activity” in the phone’s settings.": "Android, Azqm'in adımlarını saymasına izin vermiyor. Telefon ayarlarında “Fiziksel aktivite” iznini ver.",
- "Your phone can count your steps by itself. The data stays on it.": "Telefonun adımlarını kendisi sayabilir. Veriler telefonda kalır.",
+ "Your phone can count your steps by itself, also while Azqm is closed. The data stays on it.": "Telefonun, Azqm kapalıyken de adımlarını kendisi sayabilir. Veriler telefonda kalır.",
  "Turn on steps": "Adımları aç",
  "counted automatically": "kendiliğinden sayılır",
  "Running: {name}, {n} min": "Sürüyor: {name}, {n} dk",

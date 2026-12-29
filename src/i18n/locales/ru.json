@@ -1280,7 +1280,7 @@
  "{n} km": "{n} км",
  "{n} min of activity": "{n} мин активности",
  "Android doesn’t let Azqm count your steps. Allow “Physical activity” in the phone’s settings.": "Android не даёт Azqm считать шаги. Разреши «Физическую активность» в настройках телефона.",
- "Your phone can count your steps by itself. The data stays on it.": "Телефон может сам считать твои шаги. Данные остаются в нём.",
+ "Your phone can count your steps by itself, also while Azqm is closed. The data stays on it.": "Телефон может сам считать твои шаги, даже когда Azqm закрыт. Данные остаются в нём.",
  "Turn on steps": "Включить шаги",
  "counted automatically": "считаются сами",
  "Running: {name}, {n} min": "Идёт: {name}, {n} мин",

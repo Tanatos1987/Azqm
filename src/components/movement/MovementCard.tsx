@@ -83,7 +83,7 @@ export function MovementCard({ date, movement, activities }: { date: string; mov
           <Txt v="small" tone="textMuted">
             {permission === 'blocked'
               ? tr('Android не дава на Azqm да брои крачките. Разреши „Физическа активност“ в настройките на телефона.', 'Android doesn’t let Azqm count your steps. Allow “Physical activity” in the phone’s settings.')
-              : tr('Телефонът може сам да брои крачките ти. Данните остават в него.', 'Your phone can count your steps by itself. The data stays on it.')}
+              : tr('Телефонът може сам да брои крачките ти, и когато Azqm е затворено. Данните остават в него.', 'Your phone can count your steps by itself, also while Azqm is closed. The data stays on it.')}
           </Txt>
           {permission === 'blocked' ? (
             <Button variant="secondary" small label={tr('Отвори настройките', 'Open settings')} onPress={() => Linking.openSettings()} />

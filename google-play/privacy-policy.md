@@ -13,6 +13,7 @@ Azqm („приложението“) е дневник на храненето.
 
 ## Разрешения
 - **Камера** — само за сканиране на баркод и снимане на храна, когато го направиш.
+- **Физическа активност** (от версия 1.7.0, по избор) — само за крачкомера, след като натиснеш „Включи крачките“. Крачките се броят от телефона, и когато приложението е затворено. Броят им, дейностите и изгорените калории се пазят само на устройството и не се изпращат никъде. Спира се от Настройки → Движение или от настройките на Android.
 
 ## Изнасяне и изтриване
 Можеш да изнесеш данните си (Excel, CSV, резервно копие JSON) от Настройки. Изтриването на приложението или „Изчисти данните“ в настройките на Android премахва всички данни безвъзвратно.
@@ -36,7 +37,7 @@ All data you enter (profile, food, water, weight and fasting logs, favorites, cu
 
 Network use: when you scan a barcode, only the barcode number is sent to Open Food Facts to look up the product. If you choose to enter your own Google Gemini or OpenAI API key and use photo recognition, the photo is sent directly to that service under its terms; the key is stored encrypted on the device.
 
-Permissions: Camera — only for barcode scanning and food photos you take.
+Permissions: Camera — only for barcode scanning and food photos you take. Physical activity (from version 1.7.0, optional) — only for the step counter, after you tap “Turn on steps”. Your phone counts the steps, also while the app is closed. The number of steps, your activities and the calories burned are stored only on the device and are not sent anywhere. You can turn it off in Settings → Movement or in the Android settings.
 
 You can export your data from Settings. Uninstalling the app or clearing its storage deletes all data permanently. The app is not intended for children under 18 and is not a medical device.
 
