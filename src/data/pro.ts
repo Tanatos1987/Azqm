@@ -63,6 +63,14 @@ export const PRO_FEATURES = {
       '24 hours with your meals at their time, your fast, and a hand that shows the calories up to any moment.'
     ),
   }),
+  movement: (): Perk => ({
+    icon: 'footprints',
+    title: tr('Голямо приспособление и графики', 'Big widget and charts'),
+    text: tr(
+      'Крачки, изгорени и оставащи калории на началния екран, и движението ти по седмици и месеци.',
+      'Steps, calories burned and calories left on your home screen, and your movement by weeks and months.'
+    ),
+  }),
   photos: (): Perk => ({
     icon: 'camera',
     title: tr('Снимки за прогрес', 'Progress photos'),
@@ -109,6 +117,7 @@ export function proPerks(): Perk[] {
   return [
     PRO_FEATURES.body(),
     PRO_FEATURES.clock(),
+    PRO_FEATURES.movement(),
     PRO_FEATURES.photos(),
     PRO_FEATURES.compare(),
     PRO_FEATURES.measurements(),

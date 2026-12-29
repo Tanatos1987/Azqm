@@ -4,12 +4,14 @@ import * as Sharing from 'expo-sharing';
 import * as DocumentPicker from 'expo-document-picker';
 import type { FoodEntry, NutrientKey, UserProfile } from '@/types';
 import { exportDatabase, getAllFoodEntries, getAllHydration, getDaySummaries, getFasts, getMeasurements, getWeightEntries, type BackupData } from '@/db/queries';
+import { getActivities, getSteps } from '@/db/movement';
 import { NUTRIENT_META, netCarbsOf } from '@/data/nutrients';
 import { MEASURE_KEYS, measureLabel } from '@/data/measurements';
 import { navyBodyFat } from './bodyFat';
 import type { AppSettings } from '@/context/SettingsContext';
 import { getDiet } from '@/data/diets';
 import { ACTIVITY_LEVELS, WEIGHT_GOALS, bmiOf } from './bodyMetrics';
+import { activityRows, dayRows } from './exportRows';
 import { buildCsv, buildXlsx, type Cell } from './xlsx';
 import { formatTime, mealLabel, todayKey } from './date';
 import { entryDisplayName } from './entryName';
@@ -67,17 +69,20 @@ export async function writeAndShare(name: string, content: string | Uint8Array, 
   }
 }
 
+const FIRST_DAY = '0000-01-01';
+const LAST_DAY = '9999-12-31';
+
 export interface ExportContext {
   profile: UserProfile | null;
   settings: AppSettings;
 }
 
-/** Excel workbook: diary, daily totals, weight, water & electrolytes, fasts and profile. */
+/** Excel workbook: diary, daily totals, activities, weight, water & electrolytes, fasts and profile. */
 export async function exportExcel(db: SQLiteDatabase, { profile, settings }: ExportContext) {
-  const entries = await getAllFoodEntries(db);
-  if (entries.length === 0) throw new Error(tr('Дневникът все още е празен.', 'Your diary is still empty.'));
+  const [entries, steps, activities] = await Promise.all([getAllFoodEntries(db), getSteps(db, FIRST_DAY, LAST_DAY), getActivities(db, FIRST_DAY, LAST_DAY)]);
+  if (entries.length === 0 && steps.size === 0 && activities.length === 0) throw new Error(tr('Дневникът все още е празен.', 'Your diary is still empty.'));
   const [days, weights, hydration, fasts, measurements] = await Promise.all([
-    getDaySummaries(db, '0000-01-01', '9999-12-31'),
+    getDaySummaries(db, FIRST_DAY, LAST_DAY),
     getWeightEntries(db),
     getAllHydration(db),
     getFasts(db, 10000),
@@ -91,23 +96,10 @@ export async function exportExcel(db: SQLiteDatabase, { profile, settings }: Exp
     { name: tr('Дневник', 'Diary'), rows: diaryRows(entries), widths: [11, 7, 10, 34, 11, 10, ...EXPORT_KEYS.map(() => 12), 12] },
     {
       name: tr('По дни', 'By day'),
-      widths: [11, 8, 10, 11, 11, 13, 13, 9, 11, 11],
-      rows: [
-        [
-          tr('Дата', 'Date'),
-          tr('Записи', 'Entries'),
-          tr('Калории', 'Calories'),
-          tr('Протеин (г)', 'Protein (g)'),
-          tr('Мазнини (г)', 'Fat (g)'),
-          tr('Въглехидрати (г)', 'Carbs (g)'),
-          tr('Нетни въгл. (г)', 'Net carbs (g)'),
-          tr('Фибри (г)', 'Fiber (g)'),
-          tr('Натрий (мг)', 'Sodium (mg)'),
-          tr('Вода (мл)', 'Water (ml)'),
-        ],
-        ...days.map((d) => [d.date, d.entries, r(d.n.kcal, 0), r(d.n.protein), r(d.n.fat), r(d.n.carbs), r(netCarbsOf(d.n)), r(d.n.fiber), r(d.n.sodium, 0), waterByDay.get(d.date) ?? 0]),
-      ],
+      widths: [11, 8, 10, 11, 11, 13, 13, 9, 11, 11, 9, 24],
+      rows: dayRows(days, waterByDay, steps, activities, profile),
     },
+    ...(activities.length > 0 ? [{ name: tr('Движение', 'Movement'), rows: activityRows(activities), widths: [11, 7, 26, 12, 9, 10, 9] }] : []),
     {
       name: tr('Тегло', 'Weight'),
       widths: [11, 11, 8],

@@ -17,6 +17,7 @@ import { importDatabase, wipeDatabase } from '@/db/queries';
 import { useI18n } from '@/i18n';
 import { LanguageButton, LanguageRow } from '@/components/LanguagePicker';
 import { useTheme, useThemeControl, type TextScaleKey, type ThemePref } from '@/theme/ThemeContext';
+import { MovementSettingsCard } from '@/components/movement/MovementSettingsCard';
 import { getThemeDef } from '@/theme/themes';
 import { ACTIVITY_LEVELS, computeMetrics } from '@/utils/bodyMetrics';
 import { formatNumber } from '@/utils/date';
@@ -329,12 +330,15 @@ export default function SettingsScreen() {
         )}
       </Card>
 
+      <SectionHeader title={tr('Движение', 'Movement')} />
+      <MovementSettingsCard />
+
       <SectionHeader title={tr('Експорт и резервно копие', 'Export and backup')} />
       <Card>
         <ExportRow
           icon={<FileIcon size={22} color={t.c.accent} />}
           title="Excel (.xlsx)"
-          text={tr('Дневник, суми по дни, тегло, вода, гладувания и профил — в отделни листове.', 'Diary, daily totals, weight, water, fasts and profile — on separate sheets.')}
+          text={tr('Дневник, суми по дни, движение, тегло, вода, гладувания и профил — в отделни листове.', 'Diary, daily totals, movement, weight, water, fasts and profile — on separate sheets.')}
           busy={busy === 'xlsx'}
           onPress={() => run('xlsx', () => exportExcel(db, exportCtx))}
         />

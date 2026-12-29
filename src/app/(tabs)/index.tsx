@@ -321,7 +321,11 @@ export default function TodayScreen() {
         </Row>
       </TourTarget>
 
-      {date <= todayKey() && <MovementCard date={date} movement={movement} activities={activities} />}
+      {date <= todayKey() && (
+        <TourTarget id="today-movement" style={{ marginBottom: 14 }}>
+          <MovementCard date={date} movement={movement} activities={activities} />
+        </TourTarget>
+      )}
 
       {alerts.length > 0 && (
         <Card style={{ backgroundColor: t.c.warningSoft }} onPress={() => router.navigate('/analysis')}>

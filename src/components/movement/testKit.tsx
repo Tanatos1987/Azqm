@@ -44,6 +44,13 @@ export class Rendered {
     await act(async () => field.props.onChangeText(text));
   }
 
+  /** The switch after the line `label`. */
+  async toggle(label: string, on: boolean) {
+    const field = this.tree.root.findAll((n) => n.props.accessibilityLabel === label && typeof n.props.onValueChange === 'function')[0];
+    if (!field) throw new Error(`no switch "${label}": ${this.texts.join(' | ')}`);
+    await act(async () => field.props.onValueChange(on));
+  }
+
   async close() {
     await act(async () => this.tree.unmount());
   }

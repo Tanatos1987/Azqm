@@ -11,6 +11,7 @@ export type TourTargetId =
   | 'today-diet'
   | 'today-date'
   | 'today-tiles'
+  | 'today-movement'
   | 'today-add'
   | 'today-settings'
   | 'today-help'
@@ -52,6 +53,14 @@ const today = {
     icon: 'droplet',
     title: tr('Вода, пост и средно за 7 дни', 'Water, fasting and 7-day average'),
     text: tr('„+ 250 мл“ добавя чаша вода. Докосни поста или средното, за да отвориш раздела им.', '“+ 250 ml” logs a glass of water. Tap the fast or the average to open its tab.'),
+  }),
+  movement: () => ({
+    icon: 'footprints',
+    title: tr('Движение', 'Movement'),
+    text: tr(
+      'Телефонът брои крачките ти, а ти добавяш спорт, разходка или работа вкъщи. Ако се движиш повече от обичайното, калориите за деня се увеличават.',
+      'Your phone counts your steps and you add sport, a walk or housework. When you move more than usual, the calories for the day go up.'
+    ),
   }),
   add: () => ({
     icon: 'plus',
@@ -116,6 +125,7 @@ export function tourSteps(isPro: boolean): TourStep[] {
     { target: 'today-diet', scroll: true, ...today.diet() },
     { target: 'today-date', ...today.date() },
     { target: 'today-tiles', scroll: true, ...today.tiles() },
+    { target: 'today-movement', scroll: true, ...today.movement() },
     { target: 'today-add', scroll: true, ...today.add() },
     { target: 'today-settings', ...today.settings() },
     { target: 'tab-add', ...tabs.add() },
@@ -146,6 +156,24 @@ export function helpSections(): HelpSection[] {
         today.diet(),
         today.date(),
         today.tiles(),
+        today.movement(),
+        {
+          icon: 'timer',
+          title: tr('Таймер за дейност', 'Activity timer'),
+          text: tr(
+            'Избери дейност и темпо и натисни „Старт“. Таймерът продължава и при затворено приложение. „Въведи минути“ записва нещо, което вече си направил.',
+            'Choose an activity and a pace and tap “Start”. The timer keeps going when the app is closed. “Enter minutes” saves something you have already done.'
+          ),
+        },
+        {
+          icon: 'smartphone',
+          title: tr('Приспособление (Widget)', 'Widget'),
+          text: tr(
+            'Крачките и изгорените калории на началния екран: Движение → „7 дни“ → „Сложи малкия“.',
+            'Your steps and burned calories on the home screen: Movement → “7 days” → “Place the small one”.'
+          ),
+        },
+        PRO_FEATURES.movement(),
         today.add(),
         {
           icon: 'copy',

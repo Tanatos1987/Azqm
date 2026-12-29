@@ -103,6 +103,13 @@ export function weekdayShort(dateKey: string): string {
   return words().weekdaysShort[dateOf(dateKey).getDay()];
 }
 
+/** Three letters of the month for charts; June and July need a fourth in French, May has its own form in Russian. */
+export function monthShort(dateKey: string, lang: Lang = getLang()): string {
+  const name = (DATE_WORDS[lang] ?? DATE_WORDS.en).months[Number(dateKey.slice(5, 7)) - 1];
+  if (lang === 'ru' && name === 'мая') return 'май';
+  return name.slice(0, name.startsWith('jui') ? 4 : 3);
+}
+
 export function shortDate(dateKey: string): string {
   const [, m, d] = dateKey.split('-');
   return `${Number(d)}.${m}`;

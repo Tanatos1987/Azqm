@@ -23,6 +23,7 @@ import Droplet from 'lucide-react-native/icons/droplet';
 import Droplets from 'lucide-react-native/icons/droplets';
 import Egg from 'lucide-react-native/icons/egg';
 import Fish from 'lucide-react-native/icons/fish';
+import Footprints from 'lucide-react-native/icons/footprints';
 import Ham from 'lucide-react-native/icons/ham';
 import Heart from 'lucide-react-native/icons/heart';
 import Lock from 'lucide-react-native/icons/lock';
@@ -81,6 +82,7 @@ const ICONS = {
   droplets: Droplets,
   egg: Egg,
   fish: Fish,
+  footprints: Footprints,
   ham: Ham,
   heart: Heart,
   lock: Lock,

@@ -40,7 +40,7 @@ export function MovementCard({ date, movement, activities }: { date: string; mov
   const runningName = running && getActivity(running.activityId);
 
   return (
-    <Card>
+    <Card style={{ marginBottom: 0 }}>
       <Row style={{ justifyContent: 'space-between', marginBottom: 12 }}>
         <Txt v="h3">{tr('Движение', 'Movement')}</Txt>
         <Pressable hitSlop={12} accessibilityRole="button" onPress={() => router.push('/movement')} style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
