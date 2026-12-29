@@ -457,7 +457,7 @@ export interface BackupData {
   tables: Record<string, Record<string, unknown>[]>;
 }
 
-const BACKUP_TABLES = ['food_entries', 'custom_foods', 'favorites', 'weight_entries', 'hydration_entries', 'fasts', 'body_measurements', 'recipes'] as const;
+const BACKUP_TABLES = ['food_entries', 'custom_foods', 'favorites', 'weight_entries', 'hydration_entries', 'fasts', 'body_measurements', 'recipes', 'daily_steps', 'activities'] as const;
 
 export async function exportDatabase(db: SQLiteDatabase): Promise<BackupData> {
   const tables: BackupData['tables'] = {};

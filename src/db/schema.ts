@@ -1,7 +1,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 import { NUTRIENT_KEYS } from '@/data/nutrients';
 
-const DB_VERSION = 3;
+const DB_VERSION = 4;
 
 export const nutrientColumn = (key: string) => `n_${key}`;
 const NUTRIENT_COLUMNS_SQL = NUTRIENT_KEYS.map((k) => `${nutrientColumn(k)} REAL NOT NULL DEFAULT 0`).join(',\n        ');
@@ -113,6 +113,29 @@ export async function migrateDbIfNeeded(db: SQLiteDatabase) {
         created_iso TEXT NOT NULL,
         updated_iso TEXT NOT NULL
       );
+    `);
+  }
+
+  if (version < 4) {
+    // Movement (1.7.0): steps of each day and the activities, src/db/movement.ts.
+    await db.execAsync(`
+      CREATE TABLE IF NOT EXISTS daily_steps (
+        date TEXT PRIMARY KEY NOT NULL,
+        steps INTEGER NOT NULL,
+        updated_iso TEXT NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS activities (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        date TEXT NOT NULL,
+        start_iso TEXT NOT NULL,
+        activity_id TEXT NOT NULL,
+        tempo TEXT NOT NULL,
+        minutes REAL NOT NULL,
+        kcal REAL NOT NULL,
+        steps INTEGER NOT NULL DEFAULT 0
+      );
+      CREATE INDEX IF NOT EXISTS idx_activities_date ON activities(date);
     `);
   }
 
