@@ -50,3 +50,13 @@ test('every tab draws one icon that only changes its colour', () => {
     expect(tree.root.findAll((n) => StyleSheet.flatten(n.props.style)?.opacity !== undefined)).toHaveLength(0);
   }
 });
+
+// The floating bar (Deep Glass) is lower than icon + name: a name that may shrink there gets tiny letters.
+test('a name under its icon never shrinks in height; beside the icon it may shrink in width', () => {
+  const name = (position: string) => {
+    const tree = render(mockScreens[0].options.tabBarLabel!({ focused: false, color: '#123456', position, children: 'Днес' }));
+    return StyleSheet.flatten(tree.root.findAllByType(Text)[0].props.style as object) as { flexShrink?: number };
+  };
+  expect(name('below-icon').flexShrink ?? 0).toBe(0);
+  expect(name('beside-icon').flexShrink).toBe(1);
+});

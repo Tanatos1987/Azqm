@@ -11,6 +11,7 @@
 - **Нова тема по подразбиране, „Стъкло и дълбочина“:** стъклени карти и бутони, плаваща лента с разделите, лека вибрация при натискане. Който е бил на старата тема по подразбиране, минава на новата веднъж и може да се върне с един бутон; избраната от човека тема не се пипа.
 - **Снимки вместо икони** за 18-те групи храни и изчистени икони вместо емоджи.
 - **Карта за нова версия** в „Днес“, когато в Google Play има обновяване.
+- **Поправено:** рядко спиране на приложението при смяна на разделите, раздел, който оставаше отгоре при много бърза смяна, и клавиатурата, която закриваше полетата в прозорците.
 
 ### What's new
 - **A living figure on Progress and in the profile:** a person who slims and fills out with the weight: start, now, goal. Four people (a man and a woman, up to 45 and over 45), "Another person" swaps them. Under 18 the drawn figure stays.
@@ -21,6 +22,7 @@
 - **A new default theme, "Deep Glass":** glass cards and buttons, a floating tab bar, a light vibration on press. Whoever was on the old default moves to it once and can go back with one button; a theme someone picked is never changed.
 - **Photos instead of icons** for the 18 food groups, and clean icons instead of emoji.
 - **A card for a new version** on Today when Google Play has an update.
+- **Fixed:** a rare crash when switching tabs, a tab that stayed on top after very quick changes, and the keyboard covering the fields in the sheets.
 
 ## Azqm 1.5.0
 

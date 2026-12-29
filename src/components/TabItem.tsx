@@ -27,7 +27,7 @@ export function TabItem({ icon, color, beside, title }: TabItemProps) {
         adjustsFontSizeToFit
         minimumFontScale={0.7}
         maxFontSizeMultiplier={1.4}
-        style={{ fontFamily: t.font.body, fontSize: 12 * Math.min(t.scale, 1.15), fontWeight: '600', color, flexShrink: 1 }}
+        style={{ fontFamily: t.font.body, fontSize: 12 * Math.min(t.scale, 1.15), fontWeight: '600', color, flexShrink: beside ? 1 : 0 }}
       >
         {title}
       </Text>
