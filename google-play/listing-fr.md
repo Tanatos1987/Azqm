@@ -30,7 +30,7 @@ Céto, régime d'Atanas Uzunov, pauvre en glucides, pauvre en graisses, équilib
 Minuteur de 12:12 à 72 heures, étapes du jeûne, historique, eau et électrolytes.
 
 ⚖️ POIDS ET PROGRÈS
-Courbe de poids, IMC et recalcul des objectifs quotidiens.
+Courbe de poids, IMC et recalcul des objectifs quotidiens. Une silhouette vivante qui s'affine et s'arrondit avec ton poids : au début, maintenant et à ton objectif (un repère, pas une photo de ton corps). Ta journée est une assiette de repas et, avec Azqm Pro, aussi une horloge. Pro ajoute également un mannequin 3D et un scanner.
 
 🔒 VOS DONNÉES RESTENT CHEZ VOUS
 Tout est enregistré uniquement sur le téléphone. Exportez votre journal vers Excel (.xlsx) ou CSV et faites des sauvegardes à restaurer plus tard.

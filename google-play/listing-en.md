@@ -30,7 +30,7 @@ Keto, Atanas Uzunov's diet, low carb, low fat, balanced, Mediterranean, the Zone
 Timer from 12:12 up to 72 hours, fasting stages, history, water and electrolytes.
 
 ⚖️ WEIGHT & PROGRESS
-Weight chart, BMI and recalculation of your daily targets.
+Weight chart, BMI and recalculation of your daily targets. A living figure that slims and fills out with your weight: at the start, now and at your goal (a guide, not a photo of your body). On Today your day is food on a plate, and with Azqm Pro also a clock. Pro adds a 3D mannequin and a scanner too.
 
 🔒 YOUR DATA STAYS WITH YOU
 Everything is stored on the phone only. Export your diary to Excel (.xlsx) or CSV and make backups you can restore later.

@@ -30,7 +30,7 @@ Keto, Ernährung nach Atanas Uzunov, Low Carb, fettarm, ausgewogen, mediterran, 
 Timer von 12:12 bis 72 Stunden, Fastenphasen, Verlauf, Wasser und Elektrolyte.
 
 ⚖️ GEWICHT & FORTSCHRITT
-Gewichtskurve, BMI und Neuberechnung der Tagesziele.
+Gewichtskurve, BMI und Neuberechnung der Tagesziele. Eine lebendige Figur, die mit deinem Gewicht schlanker und kräftiger wird: am Anfang, jetzt und am Ziel (eine Orientierung, kein Foto deines Körpers). Dein Tag liegt als Essen auf dem Teller, mit Azqm Pro auch als Uhr. Pro bringt außerdem eine 3D-Puppe und einen Scanner.
 
 🔒 DEINE DATEN BLEIBEN BEI DIR
 Alles wird nur auf dem Handy gespeichert. Exportiere dein Tagebuch als Excel (.xlsx) oder CSV und erstelle Sicherungen, die du später wiederherstellen kannst.

@@ -1,3 +1,21 @@
+## Azqm 1.6.0
+
+**Инсталиране:** от Google Play. `Azqm.aab` е за качване в Play Console и не се инсталира на телефона.
+
+### Какво е новото
+- **Жива фигура в „Прогрес“ и в профила:** човек, който отслабва и пълнее с теглото: начало, сега, цел. Четирима души (мъж и жена, до 45 и над 45 години), „Друг човек“ ги сменя. Под 18 години остава нарисуваната фигура.
+- **3D манекен и скенер (Pro):** манекенът се върти с пръст. Без Pro се пробват преди покупка.
+- **„Днес“ като чиния:** всяка група храни е снимка в чинията, новата храна пада в нея, пръстенът се пълни до целта. Може и само по едно хранене.
+- **„Днес“ като часовник (Pro):** храненията в техния час, постът като дъга и стрелка, която показва калориите до всеки момент.
+- **Час на храненето:** часът и денят на запис вече се променят; копираният ден пази часовете си.
+
+### What's new
+- **A living figure on Progress and in the profile:** a person who slims and fills out with the weight: start, now, goal. Four people (a man and a woman, up to 45 and over 45), "Another person" swaps them. Under 18 the drawn figure stays.
+- **3D mannequin and scanner (Pro):** you turn the mannequin with your finger. Without Pro you can try them on first.
+- **Today as a plate:** every food group is a photo on the plate, new food falls onto it, the ring fills up to the goal. One meal at a time, too.
+- **Today as a clock (Pro):** meals at their time, the fast as an arc, and a hand that shows the calories up to any moment.
+- **Time of a meal:** an entry's time and day can now be changed; a copied day keeps its times.
+
 ## Azqm 1.5.0
 
 **Инсталиране:** от Google Play. `Azqm.aab` е за качване в Play Console и не се инсталира на телефона.

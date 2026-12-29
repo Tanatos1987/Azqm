@@ -30,7 +30,7 @@ Keto, Atanas Uzunov diyeti, düşük karbonhidrat, düşük yağ, dengeli, Akden
 12:12'den 72 saate kadar zamanlayıcı, oruç aşamaları, geçmiş, su ve elektrolitler.
 
 ⚖️ KİLO VE İLERLEME
-Kilo grafiği, vücut kitle indeksi ve günlük hedeflerin yeniden hesaplanması.
+Kilo grafiği, vücut kitle indeksi ve günlük hedeflerin yeniden hesaplanması. Kilona göre incelen ve dolgunlaşan canlı bir figür: başlangıçta, şimdi ve hedefinde (yalnızca fikir verir, vücudunun fotoğrafı değildir). Günün tabaktaki yiyeceklerdir, Azqm Pro ile saat olarak da görünür. Pro ayrıca bir 3D manken ve bir tarayıcı ekler.
 
 🔒 VERİLERİNİZ SİZDE KALIR
 Her şey yalnızca telefonda saklanır. Günlüğünüzü Excel (.xlsx) veya CSV olarak dışa aktarabilir, daha sonra geri yükleyebileceğiniz yedekler alabilirsiniz.

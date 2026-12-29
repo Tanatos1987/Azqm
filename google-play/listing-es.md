@@ -30,7 +30,7 @@ Keto, dieta de Atanas Uzunov, baja en hidratos, baja en grasa, equilibrada, medi
 Temporizador de 12:12 a 72 horas, fases del ayuno, historial, agua y electrolitos.
 
 ⚖️ PESO Y PROGRESO
-Gráfica de peso, IMC y recálculo de los objetivos diarios.
+Gráfica de peso, IMC y recálculo de los objetivos diarios. Una figura viva que adelgaza y engorda con tu peso: al inicio, ahora y en tu objetivo (orientativa, no una foto de tu cuerpo). Tu día es comida en un plato y, con Azqm Pro, también un reloj. Pro añade además un maniquí 3D y un escáner.
 
 🔒 TUS DATOS SE QUEDAN CONTIGO
 Todo se guarda solo en el teléfono. Exporta tu diario a Excel (.xlsx) o CSV y haz copias de seguridad que puedes restaurar más tarde.

@@ -33,7 +33,10 @@ const today = {
   summary: () => ({
     icon: 'chart-pie',
     title: tr('Обобщение на деня', 'Your day at a glance'),
-    text: tr('Изядени и оставащи калории, плюс протеин, мазнини и въглехидрати спрямо целите ти.', 'Calories eaten and left, plus protein, fat and carbs against your goals.'),
+    text: tr(
+      'Денят ти като храна в чинията: пръстенът се пълни до целта, а докосване на храна я отваря. Денят може да е и часовник (Azqm Pro).',
+      'Your day as food on the plate: the ring fills up to your goal and a tap on a food opens it. The day can also be a clock (Azqm Pro).'
+    ),
   }),
   diet: () => ({
     icon: 'salad',
@@ -139,6 +142,7 @@ export function helpSections(): HelpSection[] {
       title: tr('Днес', 'Today'),
       items: [
         today.summary(),
+        PRO_FEATURES.clock(),
         today.diet(),
         today.date(),
         today.tiles(),
@@ -195,6 +199,15 @@ export function helpSections(): HelpSection[] {
       title: tr('Прогрес', 'Progress'),
       items: [
         { ...tabs.progress(), title: tr('Тегло', 'Weight') },
+        {
+          icon: 'user',
+          title: tr('Жива фигура', 'Living figure'),
+          text: tr(
+            'Човек, който отслабва и пълнее с теглото ти: в началото, сега и при целта. Ориентир, не снимка на твоето тяло.',
+            'A person who slims and fills out with your weight: at the start, now and at your goal. A guide, not a photo of your body.'
+          ),
+        },
+        PRO_FEATURES.body(),
         PRO_FEATURES.trend(),
         PRO_FEATURES.measurements(),
         PRO_FEATURES.photos(),

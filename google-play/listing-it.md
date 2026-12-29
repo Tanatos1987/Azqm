@@ -30,7 +30,7 @@ Chetogenica, dieta di Atanas Uzunov, povera di carboidrati, povera di grassi, eq
 Timer da 12:12 fino a 72 ore, fasi del digiuno, cronologia, acqua ed elettroliti.
 
 ⚖️ PESO E PROGRESSI
-Grafico del peso, IMC e ricalcolo degli obiettivi giornalieri.
+Grafico del peso, IMC e ricalcolo degli obiettivi giornalieri. Una figura viva che dimagrisce e ingrassa con il tuo peso: all'inizio, adesso e all'obiettivo (indicativa, non una foto del tuo corpo). La tua giornata è cibo nel piatto e, con Azqm Pro, anche un orologio. Pro aggiunge inoltre un manichino 3D e uno scanner.
 
 🔒 I TUOI DATI RESTANO CON TE
 Tutto viene salvato solo sul telefono. Esporta il diario in Excel (.xlsx) o CSV e crea backup da ripristinare in seguito.

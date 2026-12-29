@@ -50,6 +50,19 @@ export function donationBenefits(): Perk[] {
 
 /** Each Pro feature, also listed in Help. */
 export const PRO_FEATURES = {
+  body: (): Perk => ({
+    icon: 'user',
+    title: tr('Още две фигури', 'Two more figures'),
+    text: tr('3D манекен, който въртиш с пръст, и скенер в „Прогрес“.', 'A 3D mannequin you turn with your finger and a scanner, on the Progress tab.'),
+  }),
+  clock: (): Perk => ({
+    icon: 'clock',
+    title: tr('Денят като часовник', 'The day as a clock'),
+    text: tr(
+      '24 часа с храненията в техния час, поста ти и стрелка, която показва калориите до всеки момент.',
+      '24 hours with your meals at their time, your fast, and a hand that shows the calories up to any moment.'
+    ),
+  }),
   photos: (): Perk => ({
     icon: 'camera',
     title: tr('Снимки за прогрес', 'Progress photos'),
@@ -94,6 +107,8 @@ export const PRO_FEATURES = {
 /** What the donor gets: Azqm Pro, for good. */
 export function proPerks(): Perk[] {
   return [
+    PRO_FEATURES.body(),
+    PRO_FEATURES.clock(),
     PRO_FEATURES.photos(),
     PRO_FEATURES.compare(),
     PRO_FEATURES.measurements(),
