@@ -27,7 +27,7 @@ const mockMovement = {
   counting: true,
   start: jest.fn(async () => undefined),
   add: jest.fn(async (..._a: unknown[]) => ({ id: 1, minutes: 45, kcal: 255.6 })),
-  finish: jest.fn(async (_minutes?: number) => ({ id: 1, minutes: 35, kcal: 198.8 })),
+  finish: jest.fn(async (_minutes?: number, _tempo?: string) => ({ id: 1, minutes: 35, kcal: 198.8 })),
   pause: jest.fn(async () => undefined),
   resume: jest.fn(async () => undefined),
   setTempo: jest.fn(async () => undefined),
@@ -155,7 +155,7 @@ describe('the timer', () => {
     await page.press('смени темпото');
     expect(mockMovement.setTempo).toHaveBeenCalledWith('medium');
     await page.press('Готово');
-    expect(mockMovement.finish).toHaveBeenCalledWith(undefined);
+    expect(mockMovement.finish).toHaveBeenCalledWith(undefined, undefined);
     expect(mockToast).toHaveBeenCalledWith('Записано: Велосипед, 35 минути, 199 ккал');
     expect(mockRouter.back).toHaveBeenCalled();
   });
@@ -170,8 +170,10 @@ describe('the timer', () => {
     await page.press('Готово');
     expect(mockMovement.finish).not.toHaveBeenCalled();
     expect(page.texts).toContain('Колко продължи?');
+    // The pace can be corrected there too.
+    await page.press('Силно');
     await page.press('Запиши');
-    expect(mockMovement.finish).toHaveBeenCalledWith(35);
+    expect(mockMovement.finish).toHaveBeenCalledWith(35, 'hard');
   });
 
   test('nothing running: back to where one came from', async () => {

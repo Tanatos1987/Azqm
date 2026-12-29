@@ -15,6 +15,7 @@ import { useI18n } from '@/i18n';
 import { useTheme } from '@/theme/ThemeContext';
 import { currentTempo, elapsedMs, isPaused, mainTempo, needsCheck, runKcal } from '@/utils/activityRun';
 import { formatNumber } from '@/utils/date';
+import type { Tempo } from '@/utils/movement';
 
 const TARGETS = [15, 30, 45, 60, 90, 120];
 
@@ -63,8 +64,8 @@ export default function ActivityRunScreen() {
   const tempo = currentTempo(run);
   const elapsed = elapsedMs(run, now);
 
-  const save = async (minutes?: number) => {
-    const entry = await finish(minutes);
+  const save = async (minutes?: number, how?: Tempo) => {
+    const entry = await finish(minutes, how);
     toast.show(entry ? savedText(activity, entry.minutes, entry.kcal) : tr('Под 1 минута не се записва.', 'Less than 1 minute is not saved.'));
     leave();
   };
@@ -137,7 +138,7 @@ export default function ActivityRunScreen() {
         {tr('Можеш да заключиш телефона. Времето върви и при затворено приложение.', 'You can lock the phone. The time runs even with the app closed.')}
       </Txt>
       <Button variant="ghost" small label={tr('Спри без запис', 'Stop without saving')} onPress={drop} style={{ marginTop: 14, alignSelf: 'center' }} />
-      {asking === 'minutes' && <MinutesSheet title={tr('Колко продължи?', 'How long did it take?')} activity={activity} tempo={mainTempo(run, now)} minutes={run.targetMin} onSave={(m) => save(m)} onClose={() => setAsking(null)} />}
+      {asking === 'minutes' && <MinutesSheet title={tr('Колко продължи?', 'How long did it take?')} activity={activity} tempo={mainTempo(run, now)} minutes={run.targetMin} onSave={save} onClose={() => setAsking(null)} />}
       <Sheet visible={asking === 'target'} onClose={() => setAsking(null)} title={tr('Цел в минути', 'Goal in minutes')}>
         <Row style={{ flexWrap: 'wrap' }}>
           {TARGETS.map((m) => (

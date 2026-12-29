@@ -54,8 +54,8 @@ interface MovementValue {
   resume: () => Promise<void>;
   setTempo: (tempo: Tempo) => Promise<void>;
   setTarget: (minutes: number) => Promise<void>;
-  /** Saves the running activity; `minutes` instead of the measured time. Null when there was nothing to save. */
-  finish: (minutes?: number) => Promise<ActivityEntry | null>;
+  /** Saves the running activity; `minutes` and `tempo` instead of the measured ones. Null when there was nothing to save. */
+  finish: (minutes?: number, tempo?: Tempo) => Promise<ActivityEntry | null>;
   cancel: () => Promise<void>;
   /** Saves an activity without the timer. */
   add: (activityId: string, tempo: Tempo, minutes: number, startMs?: number, steps?: number) => Promise<ActivityEntry | null>;
@@ -196,7 +196,7 @@ export function MovementProvider({ children }: { children: React.ReactNode }) {
   );
 
   const finish = useCallback(
-    async (minutes?: number) => {
+    async (minutes?: number, tempo?: Tempo) => {
       const r = latest.current;
       if (!r) return null;
       // Cleared before anything else, so a second tap finds nothing.
@@ -208,7 +208,7 @@ export function MovementProvider({ children }: { children: React.ReactNode }) {
       await cleared;
       const entry = await add(
         r.activityId,
-        Run.mainTempo(r, now),
+        tempo ?? Run.mainTempo(r, now),
         minutes ?? Math.round(Run.elapsedMs(r, now) / 6000) / 10,
         first,
         steps ?? 0,

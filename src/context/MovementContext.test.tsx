@@ -183,6 +183,15 @@ test('a forgotten timer is saved with the minutes the person gives', async () =>
   expect((await saved())[0].kcal).toBeCloseTo((4.8 * 71 * 45) / 60, 1);
 });
 
+test('a forgotten timer takes the corrected pace too', async () => {
+  await open();
+  await doing(() => m.start('bike', 'easy', 30));
+  jest.setSystemTime(NOON + 9 * 3600000);
+  await doing(() => m.finish(45, 'hard'));
+  expect((await saved())[0]).toMatchObject({ minutes: 45, tempo: 'hard' });
+  expect((await saved())[0].kcal).toBeGreaterThan((4.8 * 71 * 45) / 60 + 50);
+});
+
 test('less than a minute is not saved', async () => {
   await open();
   await doing(() => m.start('bike', 'easy', 30));
