@@ -14,31 +14,52 @@
     android:scaleType="fitCenter" />
 
   <LinearLayout
-    android:layout_width="wrap_content"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_gravity="center"
     android:gravity="center"
     android:orientation="vertical"
-    android:paddingHorizontal="16dp">
+    android:paddingHorizontal="12dp">
 
     <ImageView
-      android:layout_width="20dp"
-      android:layout_height="20dp"
+      android:layout_width="18dp"
+      android:layout_height="18dp"
       android:importantForAccessibility="no"
       android:src="@drawable/azqm_ic_steps" />
 
     <TextView
       android:id="@+id/azqm_steps"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
+      android:layout_width="match_parent"
+      android:layout_height="27dp"
+      android:gravity="center"
       android:maxLines="1"
       android:textColor="#FFFFFF"
       android:textSize="22dp"
+      android:autoSizeTextType="uniform"
+      android:autoSizeMinTextSize="12dp"
+      android:autoSizeMaxTextSize="22dp"
+      android:autoSizeStepGranularity="0.5dp"
       android:textStyle="bold" />
 
     <TextView
       android:id="@+id/azqm_kcal"
-      android:layout_width="wrap_content"
+      android:visibility="gone"
+      android:layout_width="match_parent"
+      android:layout_height="15dp"
+      android:gravity="center"
+      android:maxLines="1"
+      android:textColor="#A9B1C7"
+      android:paddingHorizontal="9dp"
+      android:textSize="12dp"
+      android:autoSizeTextType="uniform"
+      android:autoSizeMinTextSize="8dp"
+      android:autoSizeMaxTextSize="12dp"
+      android:autoSizeStepGranularity="0.5dp" />
+
+    <!-- Before the first start of the app, and while the steps are off. -->
+    <TextView
+      android:id="@+id/azqm_message"
+      android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:gravity="center"
       android:maxLines="3"

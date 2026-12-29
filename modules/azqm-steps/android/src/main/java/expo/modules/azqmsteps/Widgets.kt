@@ -74,9 +74,13 @@ object Widgets {
 
   private fun small(views: RemoteViews, s: WidgetState, n: Numbers) {
     views.setImageViewBitmap(R.id.azqm_ring, ring(if (s.stepsOn) n.progress else 0f))
-    views.setViewVisibility(R.id.azqm_steps, if (s.stepsOn) View.VISIBLE else View.GONE)
+    val numbers = if (s.stepsOn) View.VISIBLE else View.GONE
+    views.setViewVisibility(R.id.azqm_steps, numbers)
+    views.setViewVisibility(R.id.azqm_kcal, numbers)
+    views.setViewVisibility(R.id.azqm_message, if (s.stepsOn) View.GONE else View.VISIBLE)
     views.setTextViewText(R.id.azqm_steps, s.number(n.steps))
-    views.setTextViewText(R.id.azqm_kcal, if (s.stepsOn) "${s.number(n.burned)} ${s.word("kcal")}" else s.word("stepsOff"))
+    views.setTextViewText(R.id.azqm_kcal, "${s.number(n.burned)} ${s.word("kcal")}")
+    views.setTextViewText(R.id.azqm_message, s.word("stepsOff"))
   }
 
   private fun locked(context: Context, views: RemoteViews, s: WidgetState) {

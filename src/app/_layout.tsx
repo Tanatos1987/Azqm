@@ -29,6 +29,12 @@ function applyOrientationPolicy() {
   ScreenOrientation.lockAsync(lock).catch(() => {});
 }
 
+/**
+ * Android builds the whole screen again when the size of the text or of the display is changed. With a shared connection the
+ * old screen closes the diary while the new one is opening it, and the app crashes.
+ */
+const OWN_CONNECTION = { useNewConnection: true };
+
 export default function RootLayout() {
   useEffect(() => {
     applyOrientationPolicy();
@@ -39,7 +45,7 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
-      <SQLiteProvider databaseName="azqm.db" onInit={migrateDbIfNeeded}>
+      <SQLiteProvider databaseName="azqm.db" options={OWN_CONNECTION} onInit={migrateDbIfNeeded}>
         <SettingsProvider>
           <LanguageGate>
             {/* Pro sits above the theme: Pro themes need it. */}
