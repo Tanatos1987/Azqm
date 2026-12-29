@@ -61,6 +61,12 @@ describe('choosing an activity', () => {
     expect(page.texts).toContain('Калориите са за 30 минути при твоите 71 кг.');
   });
 
+  test('a name of one word gets smaller instead of breaking in the middle', async () => {
+    expect(page.line('Домакинство').props.numberOfLines).toBe(1);
+    await page.type('ски бяг');
+    expect(page.line('Ски бягане').props.numberOfLines).toBe(2);
+  });
+
   test('search looks in all of them, not only the open group', async () => {
     await page.type('баскет');
     expect(page.texts.filter((t) => / ккал$/.test(t))).toHaveLength(1);

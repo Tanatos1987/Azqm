@@ -109,9 +109,10 @@ export default function MovementScreen() {
         <>
           <SectionHeader title={tr('По дни', 'By day')} />
           <Card>
-            {days.map((d) => (
+            {days.map((d, i) => (
               <ActivityRow
                 key={d.date}
+                first={i === 0}
                 icon="steps"
                 title={formatDateLabel(d.date)}
                 text={d.steps > 0 ? tr('{steps} {n|крачка|крачки} · {km} км', '{steps} {n|step|steps} · {km} km', { n: d.steps, steps: formatNumber(d.steps), km: formatNumber(d.km, 1) }) : undefined}
@@ -125,12 +126,13 @@ export default function MovementScreen() {
         <>
           <SectionHeader title={tr('Дейности', 'Activities')} />
           <Card>
-            {[...shown.activities].reverse().map((a) => {
+            {[...shown.activities].reverse().map((a, i) => {
               const activity = getActivity(a.activityId);
               return (
                 activity && (
                   <ActivityRow
                     key={a.id}
+                    first={i === 0}
                     icon={activity.icon}
                     title={activity.label}
                     text={`${formatDateLabel(a.date)} · ${formatTime(a.startIso)} · ${tr('{n} мин', '{n} min', { n: Math.round(a.minutes) })} · ${tempoLabel(a.tempo).toLowerCase()}`}

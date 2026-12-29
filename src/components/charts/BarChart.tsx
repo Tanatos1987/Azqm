@@ -18,6 +18,14 @@ interface BarChartProps {
 }
 
 const PAD = { top: 22, bottom: 24 };
+/** from the top of a value's line to the bar below it */
+const VALUE_H = 19;
+
+/** Where the number of a bar ending at `bar` goes: just above it, or above the goal line when that would go through the number. */
+export function valueTop(bar: number, goal?: number): number {
+  const top = bar - VALUE_H;
+  return Math.max(goal != null && goal > top && goal < bar ? goal - VALUE_H : top, 0);
+}
 
 export function BarChart({ data, color, goal, overColor, height = 180, showValues = true }: BarChartProps) {
   const t = useTheme();
@@ -60,7 +68,7 @@ export function BarChart({ data, color, goal, overColor, height = 180, showValue
           {data.map((d, i) => (
             <React.Fragment key={i}>
               {values && d.value > 0 && (
-                <Txt v="caption" tone="textMuted" style={[styles.valueLabel, { left: i * slot - 6, width: slot + 12, top: Math.max(yOf(d.value * grow) - 19, 0) }]}>
+                <Txt v="caption" tone="textMuted" style={[styles.valueLabel, { left: i * slot - 6, width: slot + 12, top: valueTop(yOf(d.value * grow), goal ? yOf(goal) : undefined) }]}>
                   {Math.round(d.value)}
                 </Txt>
               )}

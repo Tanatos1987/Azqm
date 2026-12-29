@@ -113,7 +113,7 @@ export default function ActivityScreen() {
                       style={({ pressed }) => [s.tile, on && { borderColor: green, backgroundColor: alpha(green, 0.12) }, pressed && { opacity: 0.8 }]}
                     >
                       <ActivityIcon name={a.icon} size={32} color={on ? green : t.c.accent} />
-                      <Txt v="smallStrong" center numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.7}>
+                      <Txt v="smallStrong" center numberOfLines={a.label.includes(' ') ? 2 : 1} adjustsFontSizeToFit minimumFontScale={0.7}>
                         {a.label}
                       </Txt>
                       <Txt v="caption" tone="textMuted" center numberOfLines={1}>

@@ -8,13 +8,13 @@ import { alpha } from '@/theme/themes';
 import { formatNumber } from '@/utils/date';
 import { ActivityIcon, useMovementColors } from './ActivityIcon';
 
-/** One line of the movement: the steps of the day or an activity. */
-export function ActivityRow({ icon, title, text, kcal, onPress }: { icon: ActivityIconKey; title: string; text?: string; kcal?: number; onPress?: () => void }) {
+/** One line of the movement: the steps of the day or an activity. `first`: nothing above it to be separated from. */
+export function ActivityRow({ icon, title, text, kcal, first, onPress }: { icon: ActivityIconKey; title: string; text?: string; kcal?: number; first?: boolean; onPress?: () => void }) {
   const s = useStyles();
   const { green } = useMovementColors();
   const { tr } = useI18n();
   return (
-    <Pressable disabled={!onPress} accessibilityRole={onPress ? 'button' : undefined} onPress={onPress} style={({ pressed }) => [s.row, pressed && { opacity: 0.8 }]}>
+    <Pressable disabled={!onPress} accessibilityRole={onPress ? 'button' : undefined} onPress={onPress} style={({ pressed }) => [s.row, first && { borderTopWidth: 0 }, pressed && { opacity: 0.8 }]}>
       <View style={[s.icon, { backgroundColor: alpha(green, 0.15) }]}>
         <ActivityIcon name={icon} size={22} color={green} />
       </View>

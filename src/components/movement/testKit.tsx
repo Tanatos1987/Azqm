@@ -21,6 +21,13 @@ export class Rendered {
     return this.tree.root.findAll((n) => (n.type as unknown) === 'Text').map(textOf);
   }
 
+  /** The element that writes the line `text`. */
+  line(text: string): ReactTestInstance {
+    const found = this.tree.root.findAll((n) => (n.type as unknown) === 'Text' && textOf(n) === text)[0];
+    if (!found) throw new Error(`no "${text}" on the screen: ${this.texts.join(' | ')}`);
+    return found;
+  }
+
   /** The innermost pressable around the first text equal to `label`, or with that accessibility label. */
   private pressable(label: string): ReactTestInstance {
     const found = this.tree.root.findAll((n) => typeof n.type === 'string' && (n.props.accessibilityLabel === label || (n.type === 'Text' && textOf(n) === label)))[0];

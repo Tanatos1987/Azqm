@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, jest, test } from '@jest/globals';
 import React from 'react';
-import { Alert } from 'react-native';
+import { Alert, StyleSheet } from 'react-native';
 import MovementScreen from '@/app/movement';
 import type { UserProfile } from '@/types';
 import type { ActivityEntry } from '@/utils/movement';
@@ -53,6 +53,18 @@ test('the last 7 days are free', async () => {
   page = await Rendered.of(<MovementScreen />);
   expect(mockSteps).toHaveBeenLastCalledWith('db', '2026-12-23', '2026-12-29');
   for (const line of ['Днес', '8420 крачки · 5,9 км', 'Вчера', 'Велосипед', 'Вчера · 18:10 · 35 мин · спокойно']) expect(page.texts).toContain(line);
+});
+
+test('a line only between the rows, none above the first', async () => {
+  page = await Rendered.of(<MovementScreen />);
+  const border = (title: string) => {
+    let at = page.line(title).parent;
+    while (at && StyleSheet.flatten(at.props.style)?.flexDirection !== 'row') at = at.parent;
+    return StyleSheet.flatten(at!.props.style).borderTopWidth;
+  };
+  expect(border('Днес')).toBe(0);
+  expect(border('Вчера')).toBe(1);
+  expect(border('Велосипед')).toBe(0);
 });
 
 test('weeks and months are Pro', async () => {
