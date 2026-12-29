@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="azqm_widget_small">Azqm: крачки</string>
+  <string name="azqm_widget_small_text">Крачките и изгорените калории за днес</string>
+  <string name="azqm_widget_big">Azqm: моят ден (Pro)</string>
+  <string name="azqm_widget_big_text">Крачки, оставащи калории и бързи бутони за храна и дейност</string>
+  <string name="azqm_widget_open">Отвори Azqm</string>
+  <string name="azqm_word_steps">крачки</string>
+  <string name="azqm_word_kcal">ккал</string>
+  <string name="azqm_word_burned">изгорени днес</string>
+  <string name="azqm_word_left">остават ти за днес</string>
+  <string name="azqm_word_food">Храна</string>
+  <string name="azqm_word_activity">Дейност</string>
+</resources>

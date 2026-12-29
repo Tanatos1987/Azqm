@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="azqm_widget_small">Azqm: шаги</string>
+  <string name="azqm_widget_small_text">Шаги и сожжённые сегодня калории</string>
+  <string name="azqm_widget_big">Azqm: мой день (Pro)</string>
+  <string name="azqm_widget_big_text">Шаги, остаток калорий и быстрые кнопки для еды и активности</string>
+  <string name="azqm_widget_open">Открыть Azqm</string>
+  <string name="azqm_word_steps">шаги</string>
+  <string name="azqm_word_kcal">ккал</string>
+  <string name="azqm_word_burned">сожжено сегодня</string>
+  <string name="azqm_word_left">осталось на сегодня</string>
+  <string name="azqm_word_food">Еда</string>
+  <string name="azqm_word_activity">Активность</string>
+</resources>

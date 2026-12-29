@@ -45,3 +45,6 @@ yarn-error.*
 
 # variable fonts downloaded by scripts/build-fonts.py
 scripts/.font-src/
+
+# Gradle output of the local native modules
+modules/*/android/build/

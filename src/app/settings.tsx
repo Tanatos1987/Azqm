@@ -10,6 +10,7 @@ import { defaultModelFor, useSettings } from '@/context/SettingsContext';
 import { usePro } from '@/context/ProContext';
 import { useProfile } from '@/context/ProfileContext';
 import { useDataRefresh } from '@/context/DataRefreshContext';
+import { useMovement } from '@/context/MovementContext';
 import { useToast } from '@/context/ToastContext';
 import { getDiet } from '@/data/diets';
 import { importDatabase, wipeDatabase } from '@/db/queries';
@@ -31,6 +32,7 @@ export default function SettingsScreen() {
   const { update, goals, hasApiKey, setApiKey, clearApiKey, visionProvider, visionModel } = settings;
   const { profile, restoreProfile } = useProfile();
   const { bump } = useDataRefresh();
+  const movement = useMovement();
   const toast = useToast();
   const { isPro } = usePro();
   const { activeId } = useThemeControl();
@@ -112,8 +114,8 @@ export default function SettingsScreen() {
     Alert.alert(
       tr('Изтриване на всички данни', 'Delete all data'),
       tr(
-        'Дневникът, теглото, водата, гладуванията, „Мои храни“ и снимките за прогрес ще бъдат изтрити безвъзвратно. Направи първо резервно копие.',
-        'Your diary, weight, water, fasts, “My foods” and progress photos will be deleted permanently. Make a backup first.'
+        'Дневникът, теглото, водата, гладуванията, крачките, дейностите, „Мои храни“ и снимките за прогрес ще бъдат изтрити безвъзвратно. Направи първо резервно копие.',
+        'Your diary, weight, water, fasts, steps, activities, “My foods” and progress photos will be deleted permanently. Make a backup first.'
       ),
       [
         { text: tr('Отказ', 'Cancel'), style: 'cancel' },
@@ -121,6 +123,8 @@ export default function SettingsScreen() {
           text: tr('Изтрий всичко', 'Delete everything'),
           style: 'destructive',
           onPress: async () => {
+            // First the phone's own count, or the steps would come back with the next reading.
+            await movement.forget();
             await wipeDatabase(db);
             deleteAllPhotoFiles();
             bump();

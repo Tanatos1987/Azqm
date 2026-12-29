@@ -209,6 +209,12 @@ const NUMBER_FORMAT: Record<Lang, { decimal: string; group: string; groupFrom: n
   tr: { decimal: ',', group: '.', groupFrom: 4 },
 };
 
+/** For numbers drawn outside the app (the widgets). */
+export function numberGrouping(): { group: string; groupFrom: number } {
+  const { group, groupFrom } = NUMBER_FORMAT[getLang()] ?? NUMBER_FORMAT.en;
+  return { group, groupFrom };
+}
+
 /**
  * Like toLocaleString(locale, { maximumFractionDigits: decimals, minimumFractionDigits: minDecimals }):
  * "1234,5" and "10 000" in Bulgarian, "1,234.5" in English, "1.234,5" in German.

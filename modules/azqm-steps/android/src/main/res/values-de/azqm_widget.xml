@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="azqm_widget_small">Azqm: Schritte</string>
+  <string name="azqm_widget_small_text">Deine Schritte und die heute verbrannten Kalorien</string>
+  <string name="azqm_widget_big">Azqm: Mein Tag (Pro)</string>
+  <string name="azqm_widget_big_text">Schritte, übrige Kalorien und Schnelltasten für Essen und Aktivität</string>
+  <string name="azqm_widget_open">Azqm öffnen</string>
+  <string name="azqm_word_steps">Schritte</string>
+  <string name="azqm_word_kcal">kcal</string>
+  <string name="azqm_word_burned">heute verbrannt</string>
+  <string name="azqm_word_left">heute noch übrig</string>
+  <string name="azqm_word_food">Essen</string>
+  <string name="azqm_word_activity">Aktivität</string>
+</resources>

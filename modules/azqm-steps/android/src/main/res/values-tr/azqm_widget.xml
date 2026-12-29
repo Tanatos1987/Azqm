@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="azqm_widget_small">Azqm: adımlar</string>
+  <string name="azqm_widget_small_text">Adımların ve bugün yakılan kaloriler</string>
+  <string name="azqm_widget_big">Azqm: günüm (Pro)</string>
+  <string name="azqm_widget_big_text">Adımlar, kalan kaloriler ve yemek ile aktivite için hızlı düğmeler</string>
+  <string name="azqm_widget_open">Azqm’i aç</string>
+  <string name="azqm_word_steps">adım</string>
+  <string name="azqm_word_kcal">kcal</string>
+  <string name="azqm_word_burned">bugün yakılan</string>
+  <string name="azqm_word_left">bugün kalan</string>
+  <string name="azqm_word_food">Yemek</string>
+  <string name="azqm_word_activity">Aktivite</string>
+</resources>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@+id/azqm_root"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="@drawable/azqm_widget_bg"
+  android:padding="12dp">
+
+  <ImageView
+    android:id="@+id/azqm_ring"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:importantForAccessibility="no"
+    android:scaleType="fitCenter" />
+
+  <LinearLayout
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp">
+
+    <ImageView
+      android:layout_width="20dp"
+      android:layout_height="20dp"
+      android:importantForAccessibility="no"
+      android:src="@drawable/azqm_ic_steps" />
+
+    <TextView
+      android:id="@+id/azqm_steps"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:maxLines="1"
+      android:textColor="#FFFFFF"
+      android:textSize="22dp"
+      android:textStyle="bold" />
+
+    <TextView
+      android:id="@+id/azqm_kcal"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:gravity="center"
+      android:maxLines="3"
+      android:text="@string/azqm_widget_open"
+      android:textColor="#A9B1C7"
+      android:textSize="12dp" />
+  </LinearLayout>
+</FrameLayout>

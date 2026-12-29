@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="azqm_widget_small">Azqm: passi</string>
+  <string name="azqm_widget_small_text">I tuoi passi e le calorie bruciate oggi</string>
+  <string name="azqm_widget_big">Azqm: la mia giornata (Pro)</string>
+  <string name="azqm_widget_big_text">Passi, calorie rimaste e pulsanti rapidi per cibo e attività</string>
+  <string name="azqm_widget_open">Apri Azqm</string>
+  <string name="azqm_word_steps">passi</string>
+  <string name="azqm_word_kcal">kcal</string>
+  <string name="azqm_word_burned">bruciate oggi</string>
+  <string name="azqm_word_left">rimaste per oggi</string>
+  <string name="azqm_word_food">Cibo</string>
+  <string name="azqm_word_activity">Attività</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="azqm_widget_small">Azqm : pas</string>
+  <string name="azqm_widget_small_text">Tes pas et les calories brûlées aujourd’hui</string>
+  <string name="azqm_widget_big">Azqm : ma journée (Pro)</string>
+  <string name="azqm_widget_big_text">Pas, calories restantes et boutons rapides pour repas et activité</string>
+  <string name="azqm_widget_open">Ouvrir Azqm</string>
+  <string name="azqm_word_steps">pas</string>
+  <string name="azqm_word_kcal">kcal</string>
+  <string name="azqm_word_burned">brûlées aujourd’hui</string>
+  <string name="azqm_word_left">restantes aujourd’hui</string>
+  <string name="azqm_word_food">Repas</string>
+  <string name="azqm_word_activity">Activité</string>
+</resources>

@@ -10,6 +10,7 @@ import { ReminderSync } from '@/components/ReminderSync';
 import { SettingsProvider, useSettings } from '@/context/SettingsContext';
 import { DataRefreshProvider } from '@/context/DataRefreshContext';
 import { ProfileProvider, useProfile } from '@/context/ProfileContext';
+import { MovementProvider } from '@/context/MovementContext';
 import { ProProvider, usePro } from '@/context/ProContext';
 import { SelectedDateProvider } from '@/context/SelectedDateContext';
 import { ToastProvider } from '@/context/ToastContext';
@@ -46,13 +47,15 @@ export default function RootLayout() {
               <ThemeProvider>
                 <DataRefreshProvider>
                   <ProfileProvider>
-                    <SelectedDateProvider>
-                      <ToastProvider>
-                        <TourProvider>
-                          <RootNavigator />
-                        </TourProvider>
-                      </ToastProvider>
-                    </SelectedDateProvider>
+                    <MovementProvider>
+                      <SelectedDateProvider>
+                        <ToastProvider>
+                          <TourProvider>
+                            <RootNavigator />
+                          </TourProvider>
+                        </ToastProvider>
+                      </SelectedDateProvider>
+                    </MovementProvider>
                   </ProfileProvider>
                 </DataRefreshProvider>
               </ThemeProvider>
