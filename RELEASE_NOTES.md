@@ -8,6 +8,9 @@
 - **„Днес“ като чиния:** всяка група храни е снимка в чинията, новата храна пада в нея, пръстенът се пълни до целта. Може и само по едно хранене.
 - **„Днес“ като часовник (Pro):** храненията в техния час, постът като дъга и стрелка, която показва калориите до всеки момент.
 - **Час на храненето:** часът и денят на запис вече се променят; копираният ден пази часовете си.
+- **Нова тема по подразбиране, „Стъкло и дълбочина“:** стъклени карти и бутони, плаваща лента с разделите, лека вибрация при натискане. Който е бил на старата тема по подразбиране, минава на новата веднъж и може да се върне с един бутон; избраната от човека тема не се пипа.
+- **Снимки вместо икони** за 18-те групи храни и изчистени икони вместо емоджи.
+- **Карта за нова версия** в „Днес“, когато в Google Play има обновяване.
 
 ### What's new
 - **A living figure on Progress and in the profile:** a person who slims and fills out with the weight: start, now, goal. Four people (a man and a woman, up to 45 and over 45), "Another person" swaps them. Under 18 the drawn figure stays.
@@ -15,6 +18,9 @@
 - **Today as a plate:** every food group is a photo on the plate, new food falls onto it, the ring fills up to the goal. One meal at a time, too.
 - **Today as a clock (Pro):** meals at their time, the fast as an arc, and a hand that shows the calories up to any moment.
 - **Time of a meal:** an entry's time and day can now be changed; a copied day keeps its times.
+- **A new default theme, "Deep Glass":** glass cards and buttons, a floating tab bar, a light vibration on press. Whoever was on the old default moves to it once and can go back with one button; a theme someone picked is never changed.
+- **Photos instead of icons** for the 18 food groups, and clean icons instead of emoji.
+- **A card for a new version** on Today when Google Play has an update.
 
 ## Azqm 1.5.0
 
