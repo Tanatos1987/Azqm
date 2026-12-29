@@ -37,7 +37,7 @@ function extractUiKeys() {
     for (const f of fs.readdirSync(dir)) {
       const p = path.join(dir, f);
       if (fs.statSync(p).isDirectory()) walk(p);
-      else if (/\.tsx?$/.test(f) && !f.includes('.generated.')) files.push(p);
+      else if (/\.tsx?$/.test(f) && !f.includes('.generated.') && !f.includes('.test.')) files.push(p);
     }
   })(SRC);
   for (const file of files) {

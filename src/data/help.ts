@@ -162,7 +162,7 @@ export function helpSections(): HelpSection[] {
           title: tr('Таймер за дейност', 'Activity timer'),
           text: tr(
             'Избери дейност и темпо и натисни „Старт“. Таймерът продължава и при затворено приложение. „Въведи минути“ записва нещо, което вече си направил.',
-            'Choose an activity and a pace and tap “Start”. The timer keeps going when the app is closed. “Enter minutes” saves something you have already done.'
+            'Choose an activity and a pace and tap “Start now”. The timer keeps going when the app is closed. “Enter minutes” saves something you have already done.'
           ),
         },
         {

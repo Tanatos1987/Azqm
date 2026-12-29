@@ -141,7 +141,7 @@ export default function ActivityScreen() {
             ))}
           </Row>
           <Row gap={10}>
-            {!past && <GreenButton label={tr('Старт', 'Start')} icon="timer" onPress={() => start(chosen.id, tempo, START_MINUTES)} />}
+            {!past && <GreenButton label={tr('Старт', 'Start now')} icon="timer" onPress={() => start(chosen.id, tempo, START_MINUTES)} />}
             <Button flex variant="secondary" label={tr('Въведи минути', 'Enter minutes')} icon={<ManualEntryIcon size={20} color={t.c.text} />} onPress={() => setByHand(true)} />
           </Row>
         </View>
