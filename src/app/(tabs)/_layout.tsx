@@ -1,14 +1,30 @@
 import React from 'react';
-import { Text } from 'react-native';
+import type { ColorValue } from 'react-native';
 import { Tabs, router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { AddIcon, AnalysisIcon, FastingIcon, HeartIcon, ProgressIcon, TodayIcon } from '@/components/icons';
+import { AddIcon, AnalysisIcon, FastingIcon, HeartIcon, ProgressIcon, TodayIcon, type IconProps } from '@/components/icons';
 import { TabFreeze } from '@/components/TabFreeze';
+import { TabItem } from '@/components/TabItem';
 import { usePro } from '@/context/ProContext';
 import { TourTarget } from '@/context/TourContext';
+import type { TourTargetId } from '@/data/help';
 import { useTheme } from '@/theme/ThemeContext';
 import { FLOATING_BAR, InTabsContext } from '@/theme/floatingBar';
 import { useI18n } from '@/i18n';
+
+/** The label of a tab: its icon and its name (see TabItem). With an id, the first-run tour can point at the icon. */
+const tab = (Icon: (p: IconProps) => React.ReactElement, id?: TourTargetId) =>
+  function TabLabel({ color, position, children }: { color: ColorValue; position: 'beside-icon' | 'below-icon'; children: string }) {
+    const icon = (p: IconProps) =>
+      id ? (
+        <TourTarget id={id}>
+          <Icon {...p} />
+        </TourTarget>
+      ) : (
+        <Icon {...p} />
+      );
+    return <TabItem icon={icon} color={color} beside={position === 'beside-icon'} title={children} />;
+  };
 
 export default function TabsLayout() {
   const t = useTheme();
@@ -22,6 +38,9 @@ export default function TabsLayout() {
         screenLayout={({ children }) => <TabFreeze>{children}</TabFreeze>}
         screenOptions={{
           headerShown: false,
+          // The icon is part of the label (see TabItem). Without this the tab bar draws its own "missing icon".
+          tabBarIcon: () => null,
+          tabBarIconStyle: { display: 'none' },
           tabBarActiveTintColor: t.c.accent,
           tabBarInactiveTintColor: t.c.textMuted,
           // Deep Glass: a rounded bar floating above the content; the screens leave room for it (Screen, lists).
@@ -50,67 +69,15 @@ export default function TabsLayout() {
                   paddingTop: 6,
                   paddingBottom: Math.max(insets.bottom, 8),
                 },
-          // Five tabs share the width: a long translation ("Hinzufügen") shrinks instead of being cut off.
-          tabBarLabel: ({ color, children }) => (
-            <Text
-              numberOfLines={1}
-              adjustsFontSizeToFit
-              minimumFontScale={0.7}
-              maxFontSizeMultiplier={1.4}
-              style={{ fontFamily: t.font.body, fontSize: 12 * Math.min(t.scale, 1.15), fontWeight: '600', color }}
-            >
-              {children}
-            </Text>
-          ),
           sceneStyle: { backgroundColor: t.c.bg },
         }}
       >
-        <Tabs.Screen name="index" options={{ title: tr('Днес', 'Today'), tabBarIcon: ({ color }) => <TodayIcon size={26} color={color} /> }} />
-        {/* TourTarget: the first-run tour points at these tabs. */}
-        <Tabs.Screen
-          name="add"
-          options={{
-            title: tr('Добави', 'Add'),
-            tabBarIcon: ({ color }) => (
-              <TourTarget id="tab-add">
-                <AddIcon size={26} color={color} />
-              </TourTarget>
-            ),
-          }}
-        />
-        <Tabs.Screen
-          name="analysis"
-          options={{
-            title: tr('Анализ', 'Analysis'),
-            tabBarIcon: ({ color }) => (
-              <TourTarget id="tab-analysis">
-                <AnalysisIcon size={26} color={color} />
-              </TourTarget>
-            ),
-          }}
-        />
-        <Tabs.Screen
-          name="progress"
-          options={{
-            title: tr('Прогрес', 'Progress'),
-            tabBarIcon: ({ color }) => (
-              <TourTarget id="tab-progress">
-                <ProgressIcon size={26} color={color} />
-              </TourTarget>
-            ),
-          }}
-        />
-        <Tabs.Screen
-          name="fasting"
-          options={{
-            title: tr('Пост', 'Fasting'),
-            tabBarIcon: ({ color }) => (
-              <TourTarget id="tab-fasting">
-                <FastingIcon size={26} color={color} />
-              </TourTarget>
-            ),
-          }}
-        />
+        <Tabs.Screen name="index" options={{ title: tr('Днес', 'Today'), tabBarLabel: tab(TodayIcon) }} />
+        {/* The ids: the first-run tour points at these tabs. */}
+        <Tabs.Screen name="add" options={{ title: tr('Добави', 'Add'), tabBarLabel: tab(AddIcon, 'tab-add') }} />
+        <Tabs.Screen name="analysis" options={{ title: tr('Анализ', 'Analysis'), tabBarLabel: tab(AnalysisIcon, 'tab-analysis') }} />
+        <Tabs.Screen name="progress" options={{ title: tr('Прогрес', 'Progress'), tabBarLabel: tab(ProgressIcon, 'tab-progress') }} />
+        <Tabs.Screen name="fasting" options={{ title: tr('Пост', 'Fasting'), tabBarLabel: tab(FastingIcon, 'tab-fasting') }} />
         {/* Until the user has Pro: a sixth tab, always in the accent colour, that opens the support screen. */}
         <Tabs.Screen
           name="pro"
@@ -118,11 +85,7 @@ export default function TabsLayout() {
             title: tr('Подкрепи', 'Support'),
             href: loaded && !isPro ? undefined : null,
             tabBarInactiveTintColor: t.c.accent,
-            tabBarIcon: () => (
-              <TourTarget id="tab-pro">
-                <HeartIcon size={26} color={t.c.accent} filled />
-              </TourTarget>
-            ),
+            tabBarLabel: tab((p) => <HeartIcon {...p} filled />, 'tab-pro'),
           }}
           listeners={{
             tabPress: (e) => {
