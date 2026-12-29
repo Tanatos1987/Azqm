@@ -7,7 +7,7 @@ J=json.load(open(os.path.join(HERE,'people.json'),encoding='utf-8')); P=J[J['peo
 W,H,CX=832,1248,417.; VW,VH=720,1280; SW,OW,Y0,Y1=424,548,40,1264      # video size; source crop (Gemini's mark stays outside), wider output, rows
 Y=np.arange(H); smooth=lambda a,s:cv2.GaussianBlur(a.astype(np.float32).reshape(-1,1),(1,s*6+1),s).ravel()
 L,S=np.array(P['edge'],float),np.array(P['scale'],float); lm=[smooth(np.interp(Y,L[:,0],L[:,i]),14) for i in range(1,7)]; sc=[smooth(np.interp(Y,S[:,0],S[:,i]),20) for i in range(1,5)]
-hem,lx,rx,hw=P['legs']
+hem,lx,rx,hw=P['legs']; hem+=J['longer'].get(I,0); wedge=[[x,y+(J['longer'].get(I,0) if y>800 else 0)] for x,y in P['wedge']]
 def field(heavy):
     s,a=sc[1 if heavy else 0],sc[3 if heavy else 2]; mx=np.zeros((H,W),np.float32); x=np.arange(W,dtype=float)
     leg=np.clip((Y-hem)/40,0,1); ls=1+((1.17 if heavy else .86)-1)*np.clip((1115-Y)/60,0,1)
@@ -28,7 +28,11 @@ if filmed:
     c=cv2.VideoCapture(film); n=int(c.get(7)); ok,first=c.read(); assert ok and first.shape[:2]==(VH,VW),first.shape
     g=lambda x:cv2.cvtColor(x,cv2.COLOR_BGR2GRAY); o=cv2.SIFT_create(4000); k1,d1=o.detectAndCompute(g(im),None); k2,d2=o.detectAndCompute(g(first),None)
     m=[a for a,b in cv2.BFMatcher().knnMatch(d1,d2,k=2) if a.distance<.7*b.distance]
-    A,inl=cv2.estimateAffinePartial2D(np.float32([k1[x.queryIdx].pt for x in m]),np.float32([k2[x.trainIdx].pt for x in m]),ransacReprojThreshold=3); assert inl.sum()>60,inl.sum()
+    A,inl=cv2.estimateAffinePartial2D(np.float32([k1[x.queryIdx].pt for x in m]),np.float32([k2[x.trainIdx].pt for x in m]),ransacReprojThreshold=3); assert inl.sum()>45,inl.sum()
+    # the few points sit mostly on the face and the shoes: fit the whole brightened person, and measure how well it lies
+    lift=lambda x:cv2.GaussianBlur(np.power(g(x)/255.,.45).astype(np.float32),(0,0),2); on=np.zeros((H,W),np.uint8); on[40:1235,190:645]=1
+    fit,M=cv2.findTransformECC(lift(first),lift(im),cv2.invertAffineTransform(A).astype(np.float32),cv2.MOTION_AFFINE,(cv2.TERM_CRITERIA_EPS|cv2.TERM_CRITERIA_COUNT,300,1e-6),on,5)
+    A=cv2.invertAffineTransform(M.astype(np.float64)); assert fit>.96,fit; print(I,'fit',round(fit,4),'film from still',A.round(3).tolist())
     drift=0
     for i in range(0,n,12):
         c.set(1,i); ok,f=c.read()
@@ -40,7 +44,7 @@ cx=int(round(A[0,0]*CX+A[0,2])); sx,ox=cx-SW//2,cx-OW//2; rng=float(max(abs(f1).
 # outline: the hand-read edges as a first guess, refined by GrabCut on a brightened picture
 fill=lambda a,p,v=1:cv2.fillPoly(a,[np.int32(np.round(p))],v); g=np.zeros((H,W),np.uint8); fill(g,J['head'][I]); fill(g,[[375,235],[460,235],[470,300],[365,300]]); fill(g,P['shoulders'])
 for a,b in((0,1),(4,5)): ys=np.arange(300,765); fill(g,np.r_[np.c_[lm[a][ys],ys],np.c_[lm[b][ys],ys][::-1]])
-ys=np.arange(300,hem-2); fill(g,np.r_[np.c_[lm[2][ys],ys],np.c_[lm[3][ys],ys][::-1]]); fill(g,P['wedge'],0); c=np.array(P['calf'],float)
+ys=np.arange(300,hem-2); fill(g,np.r_[np.c_[lm[2][ys],ys],np.c_[lm[3][ys],ys][::-1]]); fill(g,wedge,0); c=np.array(P['calf'],float)
 for a in(1,3): fill(g,np.r_[c[:,[a,0]],c[::-1][:,[a+1,0]]])
 for p in J['shoes']: fill(g,p)
 gap=np.zeros((H,W),np.uint8)                                                # clear air between an arm and the body
